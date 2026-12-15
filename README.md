@@ -9,9 +9,10 @@ RHIA is a research architecture built around the following questions. The answer
 | Research question | Proposed RHIA answer |
 |---|---|
 | What must AGI be able to do? | Perceive, attend, remember, abstract, compare, reason, infer causes, forecast, generate alternatives, decide, plan, execute, verify, learn, recognize uncertainty and communicate. |
-| How can intelligence be improved without enlarging one model? | Combine complementary specialized models, deterministic tools, memory and reusable skills; improve their coordination and interfaces. |
+| How can intelligence be improved without enlarging one model? | Combine full-scale or lightweight specialized AI services, deterministic tools, memory and reusable skills; improve coordination and parallel execution. |
 | What should the strongest intelligence do? | Strategy, unfamiliar problems, research, conceptual synthesis and decisions under uncertainty; delegate routine work. |
 | How can inference costs be reduced? | Use the minimum sufficient executor: verified code or retrieval first when adequate, lightweight AI next, Assist and Advisor only when needed. |
+| How can servers continuously process requests? | Pipeline independent requests across reasoning, verification and response services; overlap stages using bounded queues. |
 | How can intellectual computations be parallelized? | Decompose a goal into a dependency graph; execute independent branches concurrently and synchronize dependent branches only when required. |
 | Can helpers and tools live on different hosts? | Yes by design: expose models, programs, memory and tools as independently deployable services on heterogeneous CPU/GPU hosts, using structured task/result contracts and authorized transport. |
 | How can the system scale? | Add or replicate workers, route by capability and available resources, account for network overhead and critical-path dependencies. |
@@ -42,7 +43,7 @@ flowchart TD
  K -->|No| A[Assist / Advisor]
  A --> D[Dependency-aware task graph]
  D --> N1[Host A: specialist AI]
- D --> N2[Host B: mini AI and tools]
+ D --> N2[Host B: specialized AI and tools]
  D --> N3[Host C: search and memory]
  N1 --> J[Integrate evidence]
  N2 --> J
@@ -101,6 +102,27 @@ flowchart TD
 This is task and workflow parallelism, distinct from tensor or pipeline parallelism inside a neural network. Independent branches can run simultaneously; dependent operations must wait for prerequisites. A dependency-aware scheduler, worker discovery, authenticated task transport, bounded retries, checkpoints and versioned memory are proposed implementation mechanisms. Deployment may start on a single computer and expand to a network of heterogeneous machines.
 
 The central research question is whether distributing specialized intelligence improves useful work per unit of computation on resource-constrained hardware. Compare single-node and multi-node execution at matched quality using end-to-end latency, throughput, speedup, CPU/GPU time, memory, energy, network overhead and failure recovery. Speedup is limited by sequential dependencies, coordination overhead and load imbalance. Distributed RHIA is a proposed architecture, not yet a demonstrated system-level performance result.
+
+### Continuous distributed cognitive pipeline
+
+The primary principle is functional decomposition and parallel execution, not small model size. A tool can be a deterministic program, a full-scale AI model, or an entire recursive intelligence system. Select each executor by capability and measured efficiency, not by an assumption that helpers must be miniature.
+
+Separate reasoning from response generation into independently scheduled services. While the response server renders the verified reasoning for request A, the reasoning server can already process request B. Once the pipeline is filled, both stages can remain busy whenever sufficient work is queued. Additional stages (retrieval, verification, execution) and replicas can be introduced where measurements justify them.
+
+```mermaid
+flowchart LR
+ Q[Request queue] --> R[Host A: reasoning AI]
+ R --> B[Structured result queue]
+ B --> G[Host B: response AI]
+ G --> O[Verified responses]
+```
+
+| Stage | Slot 1 | Slot 2 | Slot 3 | Slot 4 |
+|---|---|---|---|---|
+| Host A: reasoning | A | B | C | D |
+| Host B: response | Idle | A | B | C |
+
+Illustrative equal-duration stages. In steady state, ideal throughput is limited by the slowest stage; individual request latency still includes all dependent stages and communication. Use bounded queues, backpressure, request IDs, ordering where needed, cancellation, verification and resource-aware scheduling. Continuous operation means processing available work, not an uncontrolled infinite loop or unnecessary computation when idle. This is inter-request pipeline parallelism, complementary to independent branches within a single request.
 
 ## Request hierarchy — minimum sufficient intelligence first
 
