@@ -4,6 +4,10 @@ Status: proposed architecture, not implemented or benchmarked.
 
 A neuroprocessor is a logical cognitive unit with a typed task interface, methodology, experience retrieval, execution backend and verification contract. It need not be a separate LLM or physical chip. Intelligence grows through verified experience, reusable methodologies and tools.
 
+## Methodology integration and typed learning subsystems
+
+See [integration specification](METHODOLOGY-INTEGRATION.md) for the mapping from the methodology catalogue to this 25-processor registry. Understanding/Deabstraction own SDM; Coordinator/Optimization own NCO; Learning/Memory own EEA, AEM-2 and REDI; Research owns SEE; Causality/Forecasting/Reverse Engineering own BER; Algorithm/Automation/Tool Creation compile validated skills; Metacognition/Optimization own IRI. These are service contracts, not additional resident models. Preserve tier permissions and independent verification.
+
 ## Functional registry
 
 | Processor | Function |
