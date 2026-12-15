@@ -566,3 +566,7 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Edge model-to-role map
 
 [Готовые модели и распределение интеллектуальных ролей (RU)](EDGE-MODEL-ROLE-MAP.ru.md) — Professor, specialized GPU workers, task contracts, deployment stages and the next study of non-LLM alternatives.
+
+## Experimental runtimes — llm.asm
+
+[ASM Runtime Research](experiments/asm-runtime/README.md) investigates assembly inference and training as a candidate NeuroProcessor backend. Start with a matched-weight CPU benchmark against llama.cpp; select its cognitive role only after validation on our hardware. [Installer and benchmark](experiments/asm-runtime/bench-cpu.sh). Status: experimental, not integrated into the canonical hierarchy.
