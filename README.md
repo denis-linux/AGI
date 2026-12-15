@@ -2,6 +2,50 @@
 
 **Recursive Heterogeneous Intelligence Architecture (RHIA)** · Denis Konovalov
 
+## Core architectural advantage — distributed parallel intelligence
+
+**RHIA is designed to parallelize intellectual work across independent machines, rather than requiring every cognitive operation to run inside one model on one computer.**
+
+- **Recursive task-level parallelism:** independent specialists and their own helpers can execute concurrently at every level of the hierarchy.
+- **Distributed deployment:** each cognitive unit can run as an independent service on a different physical machine, VM or container, with its own model, local attention and tools.
+- **Heterogeneous hardware:** route work to suitable CPU-only nodes, GPU nodes or other accelerators according to capability, memory, availability and cost.
+- **Horizontal scaling:** add workers or replicate busy specialists without requiring a larger monolithic model.
+- **Minimum sufficient computation:** invoke only the models and tools required for the task; reuse verified executable skills instead of repeating inference.
+- **Structured coordination:** exchange task descriptions, dependencies, constraints, evidence and results rather than requiring shared model weights or transferring every intermediate token.
+
+```mermaid
+flowchart TD
+    U[Client request] --> C[Coordinator / task DAG]
+    subgraph N1[Machine 1 - CPU]
+        R[Research specialist]
+        R --> R1[Local search and tools]
+    end
+    subgraph N2[Machine 2 - CPU or GPU]
+        A[Architecture specialist]
+    end
+    subgraph N3[Machine 3 - GPU]
+        E[Engineering specialist]
+    end
+    subgraph N4[Machine 4 - CPU]
+        H[Independent helper]
+        V[Verifier]
+    end
+    C --> R
+    C --> A
+    C --> E
+    A --> H
+    R --> J[Result integration]
+    H --> A
+    A --> J
+    E --> J
+    J --> V
+    V --> O[Verified response]
+```
+
+This is task and workflow parallelism, distinct from tensor or pipeline parallelism inside a neural network. Independent branches can run simultaneously; dependent operations must wait for prerequisites. A dependency-aware scheduler, worker discovery, authenticated task transport, bounded retries, checkpoints and versioned memory are proposed implementation mechanisms. Deployment may start on a single computer and expand to a network of heterogeneous machines.
+
+The central research question is whether distributing specialized intelligence improves useful work per unit of computation on resource-constrained hardware. Compare single-node and multi-node execution at matched quality using end-to-end latency, throughput, speedup, CPU/GPU time, memory, energy, network overhead and failure recovery. Speedup is limited by sequential dependencies, coordination overhead and load imbalance. Distributed RHIA is a proposed architecture, not yet a demonstrated system-level performance result.
+
 ## Request hierarchy — minimum sufficient intelligence first
 
 ```mermaid
@@ -254,6 +298,7 @@ A human provides a draft, example or recorded demonstration rather than a comple
 
 ## Core principles
 
+- **Distribute independent work.** Schedule recursive specialists across available machines according to task dependencies and hardware capabilities.
 - **Delegate by competence, not model size.** A specialist may be stronger than its coordinator.
 - **Use the minimum sufficient executor.** Prefer tested programs, retrieval and exact algorithms when adequate.
 - **Attention everywhere.** Each unit receives an explicit focus, required evidence, constraints and conditions for revising its focus. Deferred information remains recoverable.
