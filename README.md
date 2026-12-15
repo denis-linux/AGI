@@ -90,6 +90,8 @@ flowchart TD
         R["Researcher AI + local attention"]
         R --> R1["Hypothesis AI"]
         R --> R2["Scientific reviewer AI"]
+    R --> LMA["Latent Meaning Analyzer<br/>Implicit meaning and transferable principles"]
+    A --> LMA
         R --> RT["Search, databases, experiments"]
     end
     subgraph ARCH["Architecture unit"]
@@ -211,6 +213,7 @@ The AGI strategic core should not spend its most expensive reasoning capacity on
 | AGI strategic core | Powerful strategy-specialized LLM: choose direction, delegate and make high-level decisions |
 | Significance evaluator | Determine whether an action is worth doing |
 | Researcher-conceptualist | Discover relationships and generate testable hypotheses |
+| Latent Meaning Analyzer (LMA) | Infer implicit intent, assumptions, causal links and transferable principles; verify evidence |
 | Architect | Decompose goals and design interfaces |
 | Dispatcher | Select the minimum sufficient route |
 | Specialist | Solve a domain-specific problem |
@@ -221,6 +224,8 @@ The AGI strategic core should not spend its most expensive reasoning capacity on
 | Memory and learning | Preserve validated knowledge and reusable skills |
 
 The strategic core is proposed as a large, highly capable strategy-specialized LLM; the exact model and training approach remain research questions. Other rows are logical capabilities, not a requirement to load one model per row. Units may share model weights, use independent contexts, or be implemented by deterministic algorithms.
+
+LMA is a shared on-demand helper available to Assist, Advisor, research and architecture units. It returns alternative hypotheses, evidence, counterevidence and uncertainty, not presumed hidden truths. See [global architecture](ARCHITECTURE.ru.md) for its algorithms and benchmark plan.
 
 ## Core principles
 
