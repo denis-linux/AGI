@@ -57,3 +57,6 @@ Ideal 4-bit weight storage is 0.5 GB per billion parameters, excluding quantizat
 
 ## Response Generator / Отвечатор
 Qwen3-0.6B/1.7B: general language generation and instruction following; proposed adaptation for faithful verbalization. Qwen3-4B for harder cases. Purpose: offload prose from specialist models. Input: verified facts, conclusions, evidence and limitations. Output: faithful user-facing response. Tools: templates, formatters, fact checks. See [Архитектура.md](Архитектура.md). No measured savings yet.
+
+## Локальный вниматель / Local attention controller
+[Вниматель.md](Вниматель.md) — обязательная функция каждого организма и помощника: строгий выбор фокуса, контекста и приоритетов. Реализация правилами или специализированной моделью; отдельная LLM не обязательна.
