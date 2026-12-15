@@ -40,3 +40,6 @@ Every specialist is a bounded organism: controller, perception, memory, planning
 ## Status
 
 Architecture proposal, not a working AGI or a claim of scientific novelty. Model assignments are initial candidates, not measured optima. No system-level benchmark has been performed. Human goals, permissions and resource limits remain authoritative.
+
+## Research priority: classify before implementing
+Separate fundamental cognitive operations (what intelligence does), specialist roles (combinations of operations), and infrastructure (how execution is supported). For each capability document why it is needed, its function, inputs, outputs, and candidate executor. See [Архитектура.md](Архитектура.md) and [global architecture](ARCHITECTURE.ru.md). Self-modification is a later research stage.
