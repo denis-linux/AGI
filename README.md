@@ -54,3 +54,7 @@ A dedicated Response Generator (Отвечатор) converts verified specialist
 
 ## Потребности интеллекта / Functional needs of intelligence
 [Потребности интеллекта.md](Потребности%20интеллекта.md) — функциональные потребности ИИ, помощники для поддержания интеллектуального потока и метаоптимизация деятельности. Предварительная концепция, требующая экспериментальной проверки.
+
+
+## Core intelligence role / Роль основного интеллекта
+[Исследователь-концептуалист](Роль%20основного%20интеллекта%20—%20исследователь-концептуалист.md) — proposed specialization for discovering relationships, generating concepts and testable hypotheses while delegating implementation and verification.
