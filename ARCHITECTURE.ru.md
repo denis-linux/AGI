@@ -352,3 +352,22 @@ Independent recursive helpers can run concurrently on separate CPU/GPU machines;
 
 
 Русское резюме: PFI — сравнить способность архитектур продолжать обучение, диагностировать плато и проверять вмешательства при сохранении старых навыков. Прогнозист строит альтернативные будущие сценарии, ретродиктор — гипотезы о прошлом, анализатор предназначения — цепочки потребителей и потребностей. Распределённое исполнение допускает независимые машины и параллельные ветви DAG. Все преимущества и научная новизна требуют экспериментов.
+
+## Hardware-Aware Intelligence Architecture (HAIA)
+
+RHIA should map cognitive functions to hardware according to workload characteristics, not model size or an assumed intelligence hierarchy. CPU is a candidate for the professor/coordinator role: branching logic, scheduling, tool orchestration, knowledge lookup and small sequential operations. GPU is a candidate for neural inference, training, batched candidate evaluation and large matrix operations. Helpers may be full-scale AI systems or ordinary programs. A large reasoning model may itself run more efficiently on GPU.
+
+```mermaid
+flowchart TD
+ C[CPU coordinator and scheduler] --> A[GPU AI specialists and batched inference]
+ C --> B[CPU tools and knowledge retrieval]
+ C --> D[Remote CPU GPU or accelerator hosts]
+ A --> V[Integrate and verify results]
+ B --> V
+ D --> V
+ V --> C
+```
+
+Four optimization levels: functional decomposition, algorithmic substitution with verified tools, hardware-aware placement, and distributed task/pipeline parallelism. Overlap reasoning, execution and response generation across independent requests with bounded queues and backpressure. Select placement using measured latency, throughput, memory capacity/bandwidth, transfer overhead, energy, queue depth and quality constraints; support CPU/GPU fallback and avoid unnecessary transfers. MCP provides tool interfaces, not automatic scheduling.
+
+Research plan: compare CPU-only, GPU-only where feasible, static hybrid and adaptive hybrid placement on identical tasks and quality thresholds. Measure small versus large operations, batch sizes, model residency, host/device transfers and multi-host communication. Prior informal observation on Xeon E5-2697 v4 / RTX 3050: one small training iteration took approximately 1.100 s with 36 CPU threads, 0.117 s with 4 threads and 0.200 s on GPU; workload and reproducibility details require verification. This motivates benchmarking, not a universal CPU advantage. HAIA is a proposed design, not a validated performance or novelty claim.
