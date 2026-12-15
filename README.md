@@ -1,5 +1,29 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## Edge RHIA — CPU Professor + GPU Mini-AI
+
+The initial deployment target is a single local workstation: Intel Xeon E5-2697 v4 (18 cores / 36 threads, AVX2/FMA), 64 GB RAM and NVIDIA RTX 3050 8 GB. The Professor is a high-capability quantized LLM resident in host RAM, with a large context budget and access to tools. GPU workers are compact task-specialized models, not miniature general-purpose professors. This is the initial Edge deployment profile of RHIA, not a universal hardware placement rule.
+
+```mermaid
+flowchart TD
+ U[User goal] --> P[CPU Professor: reasoning and planning]
+ P --> S[Capability registry and scheduler]
+ S --> G1[GPU specialist: tool selection]
+ S --> G2[GPU specialist: embeddings and ranking]
+ S --> G3[GPU specialist: OCR ASR or extraction]
+ S --> T[CPU deterministic tools]
+ G1 --> V[Validate structured results]
+ G2 --> V
+ G3 --> V
+ T --> V
+ V --> P
+ P --> O[Final answer]
+ V --> M[Verified skills and memory]
+ M -.-> S
+```
+
+Professor owns goals, decomposition, context, synthesis and acceptance. Workers receive only the necessary task input and return structured results, evidence, status and uncertainty. Independent jobs may overlap with CPU inference; dependent jobs must wait. GPU models are loaded on demand or kept resident within a measured VRAM budget; do not assume all fit simultaneously. Tools and MCP provide capabilities, not automatic scheduling. Start with one Professor and one or two specialists. Candidate Professor: Qwen3-32B GGUF Q4_K_M or a stronger fitting model; benchmark context sizes 8K/16K/32K before extending further. Context capacity and generation budget are distinct. Reserve RAM for KV cache, runtime and OS. CPU memory bandwidth may dominate generation latency; AVX2 alone does not guarantee speed. Compare CPU-only, hybrid, and GPU-offload baselines at matched quality. See [Edge deployment](EDGE.ru.md).
+
 **Recursive Heterogeneous Intelligence Architecture (RHIA)** · Denis Konovalov
 
 ## Fundamental research questions and proposed answers
