@@ -248,6 +248,10 @@ flowchart LR
 
 Illustrative scores only: intelligence 30 → 50 (+20 points), speed 65 → 55 (−10 points), causal reasoning 25 → 40 (+15 points). All criteria are displayed; forecasts never replace measured scores. See [architecture](ARCHITECTURE.ru.md) for HDA, metrics, permissions and decision contracts.
 
+## Seed-Driven Automation (SDA)
+
+A human provides a draft, example or recorded demonstration rather than a complete algorithm. HDA requests minimal input, LMA infers intent hypotheses, the learning unit generalizes and tests a reusable skill, and Neuroprocessor stores validated procedures. See [SDA methodology](https://github.com/denis-linux/methodology/blob/main/seed-driven-automation.md) and [architecture](ARCHITECTURE.ru.md). Demonstrations do not grant permissions; one example may be insufficient.
+
 ## Core principles
 
 - **Delegate by competence, not model size.** A specialist may be stronger than its coordinator.
