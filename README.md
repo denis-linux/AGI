@@ -227,6 +227,24 @@ The strategic core is proposed as a large, highly capable strategy-specialized L
 
 LMA is a shared on-demand helper available to Assist, Advisor, research and architecture units. It returns alternative hypotheses, evidence, counterevidence and uncertainty, not presumed hidden truths. See [global architecture](ARCHITECTURE.ru.md) for its algorithms and benchmark plan.
 
+
+## Human strategic choice — Intelligence Progress Map
+
+Based on [MCIM](https://github.com/denis-linux/methodology/blob/main/multi-criteria-improvement-methodology.md). HDA minimizes unnecessary human involvement; Impact Analyzer estimates trade-offs; the progress map displays baseline, predicted deltas and uncertainty. Humans choose goals, trade-offs and permissions; AGI executes and benchmarks within authorized limits.
+
+```mermaid
+flowchart LR
+ A[AGI researches alternatives] --> B[Impact Analyzer]
+ B --> C[Progress Map]
+ C --> D{Human choice}
+ D -->|Approve| E[AGI implements and tests]
+ D -->|Reject or revise| A
+ E --> F[Measured progress or rollback]
+ F --> A
+```
+
+Illustrative scores only: intelligence 30 → 50 (+20 points), speed 65 → 55 (−10 points), causal reasoning 25 → 40 (+15 points). All criteria are displayed; forecasts never replace measured scores. See [architecture](ARCHITECTURE.ru.md) for HDA, metrics, permissions and decision contracts.
+
 ## Core principles
 
 - **Delegate by competence, not model size.** A specialist may be stronger than its coordinator.
