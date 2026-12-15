@@ -2,6 +2,62 @@
 
 **Recursive Heterogeneous Intelligence Architecture (RHIA)** · Denis Konovalov
 
+## Fundamental research questions and proposed answers
+
+RHIA is a research architecture built around the following questions. The answers are design proposals, not experimentally established AGI capabilities.
+
+| Research question | Proposed RHIA answer |
+|---|---|
+| What must AGI be able to do? | Perceive, attend, remember, abstract, compare, reason, infer causes, forecast, generate alternatives, decide, plan, execute, verify, learn, recognize uncertainty and communicate. |
+| How can intelligence be improved without enlarging one model? | Combine complementary specialized models, deterministic tools, memory and reusable skills; improve their coordination and interfaces. |
+| What should the strongest intelligence do? | Strategy, unfamiliar problems, research, conceptual synthesis and decisions under uncertainty; delegate routine work. |
+| How can inference costs be reduced? | Use the minimum sufficient executor: verified code or retrieval first when adequate, lightweight AI next, Assist and Advisor only when needed. |
+| How can intellectual computations be parallelized? | Decompose a goal into a dependency graph; execute independent branches concurrently and synchronize dependent branches only when required. |
+| Can helpers and tools live on different hosts? | Yes by design: expose models, programs, memory and tools as independently deployable services on heterogeneous CPU/GPU hosts, using structured task/result contracts and authorized transport. |
+| How can the system scale? | Add or replicate workers, route by capability and available resources, account for network overhead and critical-path dependencies. |
+| Can helpers have their own helpers? | Yes: recursive delegation with local attention, scoped permissions, explicit budgets and termination conditions. |
+| How does each unit know what matters? | Local attention filters context and prioritizes evidence; significance evaluation determines whether work is worth doing before optimization. |
+| How can repeated inference be avoided? | Neuroprocessor stores independently verified executable skills with applicability conditions, versions and tests; reuse them on later requests. |
+| How can AGI acquire new abilities? | Reuse existing tools first; otherwise delegate tool creation, test in isolation, register verified capabilities and roll back regressions. |
+| How can a human teach it efficiently? | Seed-Driven Automation generalizes a draft or demonstration into a tested skill; request additional examples only when needed. |
+| How can reasoning be separated from text generation? | Specialists return structured findings, evidence and uncertainty; a lightweight Response Generator communicates without repeating expensive reasoning. |
+| How can AGI discover implicit meaning? | LMA proposes alternative intentions, assumptions, causal links and analogies; check evidence and counterevidence. |
+| How can it discover new technologies? | Researcher-conceptualist searches existing work, identifies gaps, generates hypotheses, uses RCF to trace outcomes to needs, and validates prototypes. |
+| How can it predict future and past? | Forecaster explores future branches; Retrodictor proposes plausible antecedents; independent evidence and calibrated tests constrain both. |
+| How can it find what a technology is for? | Purpose Analyzer identifies consumers, decisions and needs; Recursive Purpose Expander explores remaining problems after hypothetical success. |
+| How can it keep learning after a plateau? | PFI compares architectures under continual learning, diagnoses bottlenecks and tests interventions while measuring retention and resource costs. |
+| How can it improve its own architecture? | Metaarchitect and self-diagnostics analyze execution traces, propose changes, benchmark independently, version and roll back failures. |
+| How much human involvement is necessary? | HDA requests only missing goals, values, observations or authorization; automate the rest within approved boundaries. |
+| How should humans choose development directions? | Intelligence Progress Map presents alternative changes, predicted gains/losses, uncertainty and measured outcomes across criteria. |
+| How can errors and unsafe actions be controlled? | Independent verification, sandboxing, least privilege, bounded retries, checkpoints, audit trails and explicit approval where required. |
+| How can scientific value be demonstrated? | Compare matched-quality baselines, single/multi-host runs and ablations; measure correctness, latency, throughput, compute, memory, energy, learning and coordination costs. |
+
+### How the answers fit together
+
+```mermaid
+flowchart TD
+ U[Human goal] --> L[Lightweight router]
+ L --> K{Verified skill sufficient?}
+ K -->|Yes| T[Local or remote tool]
+ K -->|No| A[Assist / Advisor]
+ A --> D[Dependency-aware task graph]
+ D --> N1[Host A: specialist AI]
+ D --> N2[Host B: mini AI and tools]
+ D --> N3[Host C: search and memory]
+ N1 --> J[Integrate evidence]
+ N2 --> J
+ N3 --> J
+ T --> V[Verify]
+ J --> V
+ V --> O[Response Generator]
+ V --> M[Verified skill registry]
+ M -.-> L
+ V --> P[Learning and architecture improvement]
+ P -.-> D
+```
+
+A host is a deployment location, not a fixed cognitive role. Multiple services can share one host; one role can have multiple replicas. MCP can expose tools, while scheduling, transport, state consistency and security require explicit implementation. Parallelism is limited by dependencies and overhead. See [global architecture](ARCHITECTURE.ru.md), [specialist architecture](Архитектура.md), [models and tools](MODELS.md) and [request routing](Маршрутизация.md).
+
 ## Core architectural advantage — distributed parallel intelligence
 
 **RHIA is designed to parallelize intellectual work across independent machines, rather than requiring every cognitive operation to run inside one model on one computer.**
