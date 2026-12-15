@@ -58,3 +58,6 @@ A dedicated Response Generator (Отвечатор) converts verified specialist
 
 ## Core intelligence role / Роль основного интеллекта
 [Исследователь-концептуалист](Роль%20основного%20интеллекта%20—%20исследователь-концептуалист.md) — proposed specialization for discovering relationships, generating concepts and testable hypotheses while delegating implementation and verification.
+
+## Локальный вниматель / Local attention controller
+[Вниматель.md](Вниматель.md) — обязательная функция каждого организма и помощника: строгий выбор фокуса, контекста и приоритетов. Реализация правилами или специализированной моделью; отдельная LLM не обязательна.
