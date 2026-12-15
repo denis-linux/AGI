@@ -1,5 +1,7 @@
 # AGI — Strategic intelligence through recursive delegation
 
+![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
+
 ## Canonical request hierarchy — Mini-AI → Assist → Advisor
 
 The tiers differ primarily by the kind of helpers available, not only model size. This specification supersedes older diagrams that allowed nested LLM specialists inside Assist or routed every request directly to Professor.
