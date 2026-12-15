@@ -1,64 +1,80 @@
-# AGI — Intelligence through delegation
+# AGI — Strategic intelligence through recursive delegation
 
 **Recursive Heterogeneous Intelligence Architecture (RHIA)** · Denis Konovalov
 
 ```mermaid
 flowchart TD
-    U["Human: goal or request"] --> D["Dispatcher: choose the sufficient route"]
-    D --> K{"Verified skill available?"}
-    K -->|Yes| T["Reusable skill or deterministic tool"]
-    K -->|No| Q{"Task complexity"}
-    Q -->|Specialized| X["Relevant specialist"]
-    Q -->|Complex or unknown| C["Strategist / Researcher / Architect"]
-    C --> X
-    X --> H["Specialist assistants and tools"]
-    H --> X
-    X --> V["Independent or risk-based verification"]
-    T --> V
-    V -->|Correction needed| D
-    V -->|Accepted| O["Response Generator or direct output"]
-    O --> Y["Human: result"]
-    V -->|Verified reusable experience| M["Shared memory and skill registry"]
-    M -.-> K
-    classDef core fill:#174d78,color:#fff,stroke:#174d78
-    classDef tool fill:#17654d,color:#fff,stroke:#17654d
-    classDef check fill:#80551b,color:#fff,stroke:#80551b
-    class D,C,X core
-    class T,H,M tool
-    class V check
+    U["Human: goals and constraints"] --> G
+    subgraph ROOT["AGI — strategic core"]
+        direction TB
+        F["Local attention controller"] --> G["Large, highly capable LLM<br/>Specialized in strategy and decision-making"]
+        G --> D["Task delegation and coordination"]
+    end
+    D --> R
+    D --> A
+    D --> P
+    subgraph RESEARCH["Research unit"]
+        direction TB
+        R["Researcher AI + local attention"]
+        R --> R1["Hypothesis AI"]
+        R --> R2["Scientific reviewer AI"]
+        R --> RT["Search, databases, experiments"]
+    end
+    subgraph ARCH["Architecture unit"]
+        direction TB
+        A["Architect AI + local attention"]
+        A --> A1["Decomposition AI"]
+        A --> A2["Interface design AI"]
+        A --> AT["DAG, schemas, simulators"]
+    end
+    subgraph ENG["Engineering unit"]
+        direction TB
+        P["Programmer AI + local attention"]
+        P --> P1["Debugger AI"]
+        P --> P2["Optimizer AI"]
+        P --> PT["Compiler, profiler, tests"]
+    end
+    R1 --> RH["Further AI helpers / tools"]
+    A1 --> AH["Further AI helpers / tools"]
+    P1 --> PH["Further AI helpers / tools"]
+    classDef root fill:#174d78,color:#fff,stroke:#174d78
+    classDef specialist fill:#17654d,color:#fff,stroke:#17654d
+    classDef helper fill:#554184,color:#fff,stroke:#554184
+    class G,F,D root
+    class R,A,P specialist
+    class R1,R2,A1,A2,P1,P2 helper
 ```
 
-**One intelligence does not have to do everything.** Delegate each operation to the unit best suited to it. Use powerful reasoning where it adds value, specialized models where expertise matters, and ordinary programs wherever they are sufficient.
+**AGI is led by a powerful strategic model. It delegates intellectual work to specialized AI units, each of which can delegate further to its own AI assistants and ordinary software tools.**
 
-## 1. Divide intelligence into specialized units
+The root model is not a universal worker. Its proposed specialization is understanding goals, evaluating significance, choosing direction, allocating resources and making high-level decisions. Research, architecture, mathematics, programming and other domain work belong to specialized units. The hierarchy is one of responsibility, not model size: a specialist may be equally capable or stronger in its domain.
+
+## 1. How tasks and results travel
 
 ```mermaid
 flowchart TD
-    G["Goal and constraints"] --> D["Coordinator"]
-    D --> S["Strategist<br/>Choose direction"]
-    D --> R["Researcher<br/>Discover knowledge"]
-    D --> A["Architect<br/>Design and decompose"]
-    D --> E["Specialist execution"]
-    E --> P["Programmer"]
-    E --> N["Mathematician"]
-    E --> L["Analyst / Forecaster"]
-    E --> W["Other specialists"]
-    S --> B["Structured results"]
-    R --> B
-    A --> B
-    P --> B
-    N --> B
-    L --> B
-    W --> B
-    B --> V["Verifier"]
-    V --> O["Response Generator"]
-    classDef core fill:#174d78,color:#fff,stroke:#174d78
-    classDef check fill:#80551b,color:#fff,stroke:#80551b
-    class D,S,R,A,E core
-    class V check
+    U["Human goal"] --> G["AGI strategic core<br/>Goal, significance, direction"]
+    G --> D["Delegation / dispatcher"]
+    D --> S["Selected specialist AI"]
+    S --> H["Its own AI assistants"]
+    S --> T["Its ordinary tools"]
+    H --> S
+    T --> S
+    S --> V["Independent or risk-based verification"]
+    V -->|Verified structured result| G
+    V -->|Local correction| S
+    G -->|Further work needed| D
+    G -->|Accepted outcome| O["Response Generator"]
+    O --> Y["Human"]
+    V -->|Reusable verified skill| M["Shared memory"]
+    M -.-> S
+    classDef root fill:#174d78,color:#fff,stroke:#174d78
+    classDef tool fill:#17654d,color:#fff,stroke:#17654d
+    class G,D root
+    class S,H,T,M tool
 ```
 
-This is a capability map, not a mandatory sequence. The coordinator activates only relevant units; independent tasks may run concurrently, dependent tasks follow their required order. Specialists can delegate directly within their authorized scope.
+The strategic core owns the overall direction and receives compact results, evidence, uncertainty and unresolved decisions, rather than every intermediate token. Specialists own local execution and can delegate within their authorized scope. Every AI unit has its own attention function, including the root. Simple requests may use an authorized fast path through the dispatcher and verified tools without invoking expensive strategic reasoning; this is an optimization, not a change to the strategic hierarchy.
 
 ## 2. Every specialist is itself a small intelligence system
 
@@ -116,11 +132,11 @@ Illustrative route, not a measured result. If the budget is exhausted or no impr
 
 ## The idea
 
-A general-purpose intelligence should not spend its most expensive reasoning capacity on every calculation, search, formatting operation or repeated procedure. RHIA proposes a system of cooperating cognitive units, each with a defined purpose, input, output, tools, attention and verification contract.
+The AGI strategic core should not spend its most expensive reasoning capacity on every calculation, search, formatting operation or repeated procedure. Its primary responsibility is strategy; specialized units perform the intellectual and technical work. RHIA proposes a system of cooperating cognitive units, each with a defined purpose, input, output, tools, attention and verification contract.
 
 | Unit | Responsibility |
 |---|---|
-| Strategist | Decide direction within human goals |
+| AGI strategic core | Powerful strategy-specialized LLM: choose direction, delegate and make high-level decisions |
 | Significance evaluator | Determine whether an action is worth doing |
 | Researcher-conceptualist | Discover relationships and generate testable hypotheses |
 | Architect | Decompose goals and design interfaces |
@@ -132,7 +148,7 @@ A general-purpose intelligence should not spend its most expensive reasoning cap
 | Response Generator | Express verified results without repeating expensive reasoning |
 | Memory and learning | Preserve validated knowledge and reusable skills |
 
-These are logical capabilities, not a requirement to load one model per row. Units may share model weights, use independent contexts, or be implemented by deterministic algorithms.
+The strategic core is proposed as a large, highly capable strategy-specialized LLM; the exact model and training approach remain research questions. Other rows are logical capabilities, not a requirement to load one model per row. Units may share model weights, use independent contexts, or be implemented by deterministic algorithms.
 
 ## Core principles
 
