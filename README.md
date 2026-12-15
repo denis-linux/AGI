@@ -1,5 +1,44 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## Canonical request hierarchy — Mini-AI → Assist → Advisor
+
+The tiers differ primarily by the kind of helpers available, not only model size. This specification supersedes older diagrams that allowed nested LLM specialists inside Assist or routed every request directly to Professor.
+
+| Tier | Brain | Helpers |
+|---|---|---|
+| 1 — Mini-AI | Small LLM, incoming request router | Built-in instructions, verified scripts, functions and limited tools; answer simple requests directly |
+| 2 — Assist | One more capable LLM | All tier-1 tools plus semantic retrieval, RAG, embeddings, rerankers, databases, APIs, MCP, ordinary programs and non-generative specialized models; no nested generative LLM helpers |
+| 3 — Advisor | Strongest available LLM / Professor | All authorized tools plus powerful LLM specialists and recursive AI delegation |
+
+```mermaid
+flowchart TD
+ U[Incoming request] --> M[Mini-AI]
+ M --> T[Verified scripts and functions]
+ T --> M
+ M --> K{Sufficient?}
+ K -->|Yes| V[Verify and respond]
+ K -->|No| A[Assist: one capable LLM]
+ A --> S[Semantic search RAG databases programs APIs]
+ S --> A
+ A --> C{Can complete and verify?}
+ C -->|Yes| V
+ C -->|No| D[Advisor: Professor]
+ D --> R[Researcher LLM]
+ D --> B[Architect LLM]
+ D --> E[Engineer or mathematician LLM]
+ D --> I[Authorized software tools]
+ R --> J[Integrate and verify]
+ B --> J
+ E --> J
+ I --> J
+ J --> D
+ D -->|Advice or completed result| A
+ V --> N[Verified skill memory]
+ N -.-> M
+```
+
+Assist reasons and uses software, not a team of LLMs. Semantic encoders and rerankers are allowed as non-generative retrieval tools. Advisor is the first tier with LLM-to-LLM delegation; specialists may use separate models or later share weights with independent contexts. Edge candidates: Qwen3-0.6B for Mini-AI, Qwen3-4B/8B for Assist, CPU Qwen3-32B Professor for Advisor; GPU workers scheduled within VRAM limits. FunctionGemma/xLAM can serve tier 1 or Advisor, not as nested LLMs within Assist. Coder/Math/generative VLM specialists belong to Advisor. Hardware placement remains benchmark-dependent. See [Russian hierarchy specification](TIERS.ru.md).
+
 ## Edge RHIA — CPU Professor + GPU Mini-AI
 
 The initial deployment target is a single local workstation: Intel Xeon E5-2697 v4 (18 cores / 36 threads, AVX2/FMA), 64 GB RAM and NVIDIA RTX 3050 8 GB. The Professor is a high-capability quantized LLM resident in host RAM, with a large context budget and access to tools. GPU workers are compact task-specialized models, not miniature general-purpose professors. This is the initial Edge deployment profile of RHIA, not a universal hardware placement rule.
@@ -157,7 +196,7 @@ flowchart TD
     L --> K{"Can solve reliably?"}
     K -->|Yes| T["Direct answer / verified instruction / Python skill"]
     K -->|No or uncertain| A["Tier 2 — Assist AGI<br/>General problem solving"]
-    A --> AH["Small specialist LLMs"]
+    A --> AH["Non-generative retrieval models"]
     A --> AS["Semantic search and memory"]
     A --> AT["Programs and ordinary tools"]
     AH --> J["Assist integrates results"]
@@ -190,7 +229,7 @@ flowchart TD
 | Tier | Brain | Available helpers | Responsibility |
 |---|---|---|---|
 | 1 — Lightweight model | Smallest sufficient LLM, e.g. Qwen3-0.6B/1.7B | Verified instructions, Python scripts, skill registry, simple tools | Solve known tasks directly; recognize when escalation is necessary |
-| 2 — Assist AGI | More capable general-purpose LLM, e.g. Qwen3-4B/8B | Small specialist LLMs, semantic retrieval, memory, programs | Solve unfamiliar but manageable tasks, compose tools, request Advisor help when needed |
+| 2 — Assist AGI | More capable general-purpose LLM, e.g. Qwen3-4B/8B | Semantic retrieval, memory, programs, non-generative tools; no nested LLM helpers | Solve unfamiliar but manageable tasks, compose tools, request Advisor help when needed |
 | 3 — Advisor AGI | Maximum available reasoning capability, strategy-specialized | Powerful specialist LLMs, recursive assistants and the full authorized tool catalog | Solve difficult or uncertain problems, develop strategy, advise Assist or return a verified solution |
 
 Model sizes are illustrative candidates, not fixed requirements or validated capability thresholds. Advisor is the strategic core described below, not an additional fourth tier. Assist is a general problem-solving organism below it. All tiers have local attention, bounded permissions, and risk-appropriate verification.
@@ -199,7 +238,7 @@ Model sizes are illustrative candidates, not fixed requirements or validated cap
 
 1. The lightweight model receives every ordinary client prompt, retrieves relevant verified skills and checks their applicability. It answers directly when sufficient, including simple tasks that need no script.
 2. Missing capability, failed validation, ambiguity that cannot be resolved locally, or excessive risk triggers escalation to Assist. Lack of a script alone does not require escalation if the answer is reliably known.
-3. Assist uses its specialist models, semantic memory and programs. It escalates to Advisor with the original goal, constraints, attempted methods, evidence, remaining uncertainty and budget.
+3. Assist uses semantic memory, non-generative retrieval models and ordinary programs, without nested generative LLM helpers. It escalates to Advisor with the original goal, constraints, attempted methods, evidence, remaining uncertainty and budget.
 4. Advisor uses powerful specialists and all tools authorized for the task. It returns strategic guidance or a completed result to Assist. Assist executes or integrates the guidance without repeating work already completed.
 5. The accepted result is returned to the client directly or through the Response Generator. Verified new skills may be registered for future lightweight execution after independent tests and approval.
 6. Limit escalation attempts, tool calls and recursive depth. If Advisor cannot resolve the task, return an honest partial result or request clarification. Do not endlessly cycle between tiers.
@@ -212,7 +251,7 @@ Importance and difficulty are separate: a simple high-stakes request may need st
 |---|---|
 | Known unit conversion | Lightweight → verified Python skill → result |
 | Familiar factual question | Lightweight → direct answer or retrieval → result |
-| New routine automation | Lightweight → Assist → coder / tools → tests → result |
+| New routine automation | Lightweight → Assist → programs / tests → result; Advisor if a Coder LLM is required |
 | Novel scientific problem | Lightweight → Assist → Advisor → powerful researcher / mathematician / tools → verified result |
 | Repeated verified automation | Lightweight → registered skill → result, without Advisor |
 
