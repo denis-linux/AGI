@@ -41,6 +41,23 @@ flowchart TD
 
 Assist reasons and uses software, not a team of LLMs. Semantic encoders and rerankers are allowed as non-generative retrieval tools. Advisor is the first tier with LLM-to-LLM delegation; specialists may use separate models or later share weights with independent contexts. Edge candidates: Qwen3-0.6B for Mini-AI, Qwen3-4B/8B for Assist, CPU Qwen3-32B Professor for Advisor; GPU workers scheduled within VRAM limits. FunctionGemma/xLAM can serve tier 1 or Advisor, not as nested LLMs within Assist. Coder/Math/generative VLM specialists belong to Advisor. Hardware placement remains benchmark-dependent. See [Russian hierarchy specification](TIERS.ru.md).
 
+## Distributed Context Network (DCN) — scalable document memory
+
+Based on [DCM methodology](https://github.com/denis-linux/methodology/blob/main/distributed-context-methodology.md). Split documents among independent AI contexts. Advisor's coordinator queries workers for YES / NO / UNKNOWN, obtains exact evidence, and allows bounded peer follow-up questions. Shared model weights are possible; active contexts and KV caches remain limited. Assist retains ordinary non-generative retrieval; generative peer delegation is at Advisor tier.
+
+```mermaid
+flowchart LR
+ P[Advisor] <--> C[Context coordinator]
+ C <--> B[Message bus]
+ B <--> A1[AI / documents 1]
+ B <--> A2[AI / documents 2]
+ B <--> AN[AI / documents N]
+ C --> V[Evidence verification]
+ V --> P
+```
+
+See [Distributed Context Network](DISTRIBUTED-CONTEXT.md) for the protocol, silicon example, resource limits and benchmark plan. Proposed, not implemented.
+
 ## Edge RHIA — CPU Professor + GPU Mini-AI
 
 The initial deployment target is a single local workstation: Intel Xeon E5-2697 v4 (18 cores / 36 threads, AVX2/FMA), 64 GB RAM and NVIDIA RTX 3050 8 GB. The Professor is a high-capability quantized LLM resident in host RAM, with a large context budget and access to tools. GPU workers are compact task-specialized models, not miniature general-purpose professors. This is the initial Edge deployment profile of RHIA, not a universal hardware placement rule.
