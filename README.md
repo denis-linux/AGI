@@ -611,3 +611,8 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Experimental runtimes — llm.asm
 
 [ASM Runtime Research](experiments/asm-runtime/README.md) investigates assembly inference and training as a candidate NeuroProcessor backend. Start with a matched-weight CPU benchmark against llama.cpp; select its cognitive role only after validation on our hardware. [Installer and benchmark](experiments/asm-runtime/bench-cpu.sh). Status: experimental, not integrated into the canonical hierarchy.
+
+
+## Distributed Context Intelligence / Распределённый контекстный интеллект
+
+[DCI concept / Концепция распределения специализированных моделей по мобильным телефонам](./distributed-context-intelligence.md)
