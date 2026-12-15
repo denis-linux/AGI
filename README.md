@@ -46,3 +46,7 @@ Separate fundamental cognitive operations (what intelligence does), specialist r
 
 ## Reasoning–generation separation
 A dedicated Response Generator (Отвечатор) converts verified specialist outputs into user-facing language using templates or a suitable language model. Specialists supply facts, evidence and limitations rather than polished prose. See [Архитектура.md](Архитектура.md). Efficiency remains an experimental hypothesis.
+
+
+## Маршрутизация запросов / Request routing
+[Маршрутизация.md](Маршрутизация.md) — пошаговые сценарии, контракты передачи, альтернативные схемы и критерии выбора минимально достаточного маршрута. Гибридная схема является гипотезой до бенчмарка.
