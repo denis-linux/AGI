@@ -410,6 +410,26 @@ flowchart TD
 
 Define plateau using a preregistered improvement threshold, evaluation window and uncertainty. Test competing causes: data exhaustion, capacity, optimization, saturation, gradient issues, loss of plasticity and forgetting. Compare interventions such as optimizer changes, replay, selective reinitialization, expansion and specialist creation against unchanged controls. Measure learning slope, adaptation time, retention, recovery after plateau, compute and memory per improvement. No claim of unlimited learning or established novelty. Related fields: continual learning, loss of plasticity, lifelong learning, meta-learning and open-ended learning.
 
+
+### Knowledge-Induced Rigidity (KIR) — PFI hypothesis
+
+Author's hypothesis: previously acquired knowledge may impede acquisition of contradictory new information. Distinguish representational/optimization loss of plasticity from explicit rejection of evidence by an agent's reasoning or memory policy. Neither implies consciousness. Related mechanisms include gradient interference, stability-plasticity trade-offs and belief revision.
+
+```mermaid
+flowchart TD
+ A[New evidence] --> B[Temporary hypothesis memory]
+ B --> C[Independent analysis of new evidence]
+ B --> D[Retrieve prior knowledge]
+ C --> E[Identify conflicts]
+ D --> E
+ E --> F[Independent verification]
+ F --> G[Retain revise or preserve competing hypotheses]
+```
+
+Test matched models on stationary, compatible and contradictory task streams, with controls for data quality, capacity, optimizer and training budget. Compare ordinary training with isolated evidence intake, explicit belief revision for agents, and controlled gradient interventions for weight learning. Measure new-task learning slope, old-task retention, gradient cosine similarity, update norms, adaptation to verified reversals and false acceptance of incorrect evidence. Use multiple seeds and held-out tests. Do not disable verification globally.
+
+Visual Neural Plasticity Monitor: plot knowledge/retention, new-task learning rate, conflict adaptation, correction accuracy and gradient diagnostics against training steps; mark detected plateaus and interventions. These are measurable proxies, not consciousness scores. Detect the onset of rigidity rather than assuming it exists. Hypothesis and experiment plan only; validation deferred to a later iteration.
+
 ### Universal Forecaster and reverse causal forecasting
 
 The Forecaster generates branching future scenarios from observations, causal constraints and actor goals, checks alternatives and updates calibrated probabilities against outcomes. Retrodictor reconstructs competing plausible antecedents from observed outcomes; it cannot establish unique historical causes without evidence. Purpose Analyzer and Recursive Purpose Expander identify consumers, decisions, original needs and remaining bottlenecks after a hypothetical technology succeeds. See [Reverse Causal Forecasting (RCF)](https://github.com/denis-linux/methodology/blob/main/reverse-causal-forecasting.md).
