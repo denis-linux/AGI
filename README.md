@@ -522,3 +522,8 @@ First classify fundamental cognitive operations, then compose specialist roles a
 Research architecture proposal, not a demonstrated AGI. Model assignments, performance benefits and scientific novelty remain to be established. No system-level benchmark has been performed.
 
 **Use intelligence where it is necessary. Delegate everything that can be delegated reliably.**
+
+
+## Edge model-to-role map
+
+[Готовые модели и распределение интеллектуальных ролей (RU)](EDGE-MODEL-ROLE-MAP.ru.md) — Professor, specialized GPU workers, task contracts, deployment stages and the next study of non-LLM alternatives.
