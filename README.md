@@ -2,6 +2,24 @@
 
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
 
+## Neuroprocessor-centric cognitive architecture
+
+The central unit of AGI is a logical neuroprocessor, not a particular LLM. Specialized processors cover understanding, methodology selection, memory, attention, logic, causality, optimization, planning, forecasting, algorithm creation, automation, research, verification and metacognition.
+
+```mermaid
+flowchart TD
+ U[Request] --> C[Understand goal]
+ C --> M[Find methodology]
+ M --> E[Retrieve experience]
+ E --> N[Activate specialized neuroprocessors]
+ N --> T[Execute with tools]
+ T --> V[Verify result]
+ V --> L[Accumulate experience and improve methods]
+ L -.-> M
+```
+
+See [Neuroprocessor architecture — 25 functional processors](NEUROPROCESSOR-ARCHITECTURE.md). This proposed design preserves the canonical Mini-AI → Assist → Advisor permission hierarchy; it does not require 25 resident LLMs.
+
 ## Canonical request hierarchy — Mini-AI → Assist → Advisor
 
 The tiers differ primarily by the kind of helpers available, not only model size. This specification supersedes older diagrams that allowed nested LLM specialists inside Assist or routed every request directly to Professor.
