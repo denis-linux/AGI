@@ -215,6 +215,9 @@ The AGI strategic core should not spend its most expensive reasoning capacity on
 | Researcher-conceptualist | Discover relationships and generate testable hypotheses |
 | Latent Meaning Analyzer (LMA) | Infer implicit intent, assumptions, causal links and transferable principles; verify evidence |
 | Architect | Decompose goals and design interfaces |
+| Human Dependency Analyzer (HDA) | Identify the minimum necessary human input or authorization |
+| Impact Analyzer | Estimate multi-criteria trade-offs and uncertainty |
+| Intelligence Progress Map | Present baseline, alternatives, predicted and measured changes |
 | Dispatcher | Select the minimum sufficient route |
 | Specialist | Solve a domain-specific problem |
 | Local attention controller | Strictly select what each unit must focus on |
@@ -230,7 +233,7 @@ LMA is a shared on-demand helper available to Assist, Advisor, research and arch
 
 ## Human strategic choice — Intelligence Progress Map
 
-Based on [MCIM](https://github.com/denis-linux/methodology/blob/main/multi-criteria-improvement-methodology.md). HDA minimizes unnecessary human involvement; Impact Analyzer estimates trade-offs; the progress map displays baseline, predicted deltas and uncertainty. Humans choose goals, trade-offs and permissions; AGI executes and benchmarks within authorized limits.
+Based on [MCIM](https://github.com/denis-linux/methodology/blob/main/multi-criteria-improvement-methodology.md). Minimum Necessary Human Involvement (MNHI) is the governing principle. Human Dependency Analyzer (HDA) minimizes unnecessary human involvement; Impact Analyzer estimates trade-offs; the progress map displays baseline, predicted deltas and uncertainty. Humans choose goals, trade-offs and permissions; AGI executes and benchmarks within authorized limits.
 
 ```mermaid
 flowchart LR
