@@ -11,6 +11,7 @@ RHIA is a research architecture built around the following questions. The answer
 | What must AGI be able to do? | Perceive, attend, remember, abstract, compare, reason, infer causes, forecast, generate alternatives, decide, plan, execute, verify, learn, recognize uncertainty and communicate. |
 | How can intelligence be improved without enlarging one model? | Combine full-scale or lightweight specialized AI services, deterministic tools, memory and reusable skills; improve coordination and parallel execution. |
 | What should the strongest intelligence do? | Strategy, unfamiliar problems, research, conceptual synthesis and decisions under uncertainty; delegate routine work. |
+| How should cognitive workloads be assigned to hardware? | HAIA selects CPU, GPU or remote accelerators by measured workload characteristics, not model intelligence or size. |
 | How can inference costs be reduced? | Use the minimum sufficient executor: verified code or retrieval first when adequate, lightweight AI next, Assist and Advisor only when needed. |
 | How can servers continuously process requests? | Pipeline independent requests across reasoning, verification and response services; overlap stages using bounded queues. |
 | How can intellectual computations be parallelized? | Decompose a goal into a dependency graph; execute independent branches concurrently and synchronize dependent branches only when required. |
@@ -449,6 +450,26 @@ Evaluate forecasting with chronological holdouts, prospective tests, leakage con
 ### Distributed RHIA and novelty research
 
 Independent recursive helpers can run concurrently on separate CPU/GPU machines; dependent tasks follow a DAG. Use structured task/result contracts, authenticated transport, worker discovery, checkpoints, bounded retries and resource-aware scheduling. Compare one large model, distributed agents, RHIA without skill learning and RHIA with verified skill reuse at matched quality across 1, 2, 4 and 8 nodes. Measure latency, throughput, compute, energy, memory, network overhead and recovery. Prior-art candidates include AgentScope, ReDel, Voyager and LLM cascades; distributed agents and recursive delegation are not novel by themselves. The combined adaptive scheduling and verified skill reuse mechanism is a research hypothesis, not a proven original contribution.
+
+
+## Hardware-Aware Intelligence Architecture (HAIA)
+
+RHIA should map cognitive functions to hardware according to workload characteristics, not model size or an assumed intelligence hierarchy. CPU is a candidate for the professor/coordinator role: branching logic, scheduling, tool orchestration, knowledge lookup and small sequential operations. GPU is a candidate for neural inference, training, batched candidate evaluation and large matrix operations. Helpers may be full-scale AI systems or ordinary programs. A large reasoning model may itself run more efficiently on GPU.
+
+```mermaid
+flowchart TD
+ C[CPU coordinator and scheduler] --> A[GPU AI specialists and batched inference]
+ C --> B[CPU tools and knowledge retrieval]
+ C --> D[Remote CPU GPU or accelerator hosts]
+ A --> V[Integrate and verify results]
+ B --> V
+ D --> V
+ V --> C
+```
+
+Four optimization levels: functional decomposition, algorithmic substitution with verified tools, hardware-aware placement, and distributed task/pipeline parallelism. Overlap reasoning, execution and response generation across independent requests with bounded queues and backpressure. Select placement using measured latency, throughput, memory capacity/bandwidth, transfer overhead, energy, queue depth and quality constraints; support CPU/GPU fallback and avoid unnecessary transfers. MCP provides tool interfaces, not automatic scheduling.
+
+Research plan: compare CPU-only, GPU-only where feasible, static hybrid and adaptive hybrid placement on identical tasks and quality thresholds. Measure small versus large operations, batch sizes, model residency, host/device transfers and multi-host communication. Prior informal observation on Xeon E5-2697 v4 / RTX 3050: one small training iteration took approximately 1.100 s with 36 CPU threads, 0.117 s with 4 threads and 0.200 s on GPU; workload and reproducibility details require verification. This motivates benchmarking, not a universal CPU advantage. HAIA is a proposed design, not a validated performance or novelty claim.
 
 ## Research plan
 
