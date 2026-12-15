@@ -312,6 +312,46 @@ A human provides a draft, example or recorded demonstration rather than a comple
 
 The proposed functional analogues of passion, pleasure and flow help select useful specializations, learn from validated outcomes and reduce unnecessary interruptions. They are engineering mechanisms, not claims that AI has subjective feelings. Human goals and safety constraints remain authoritative.
 
+## Research extensions — forecasting, invention and plasticity
+
+### Plasticity-First Intelligence (PFI)
+
+Select architectures not only by current accuracy but by their ability to continue learning under a controlled stream of new tasks. Compare MLP, CNN, RNN/LSTM, Transformer, SSM/Mamba, MoE, weightless networks, test-time training (TTT), growing networks and RHIA where applicable. Use matched resource budgets, multiple seeds, held-out tasks and stationary/nonstationary controls; distinguish weight learning from external memory, skill reuse and structural growth.
+
+```mermaid
+flowchart TD
+ A[Architecture and baseline] --> B[Continual training]
+ B --> C[Measure new-task learning and retention]
+ C --> D{Sustained plateau?}
+ D -->|No| B
+ D -->|Yes| E[Diagnose bottleneck]
+ E --> F[Controlled intervention]
+ F --> G[Independent evaluation and rollback if needed]
+ G --> B
+```
+
+Define plateau using a preregistered improvement threshold, evaluation window and uncertainty. Test competing causes: data exhaustion, capacity, optimization, saturation, gradient issues, loss of plasticity and forgetting. Compare interventions such as optimizer changes, replay, selective reinitialization, expansion and specialist creation against unchanged controls. Measure learning slope, adaptation time, retention, recovery after plateau, compute and memory per improvement. No claim of unlimited learning or established novelty. Related fields: continual learning, loss of plasticity, lifelong learning, meta-learning and open-ended learning.
+
+### Universal Forecaster and reverse causal forecasting
+
+The Forecaster generates branching future scenarios from observations, causal constraints and actor goals, checks alternatives and updates calibrated probabilities against outcomes. Retrodictor reconstructs competing plausible antecedents from observed outcomes; it cannot establish unique historical causes without evidence. Purpose Analyzer and Recursive Purpose Expander identify consumers, decisions, original needs and remaining bottlenecks after a hypothetical technology succeeds. See [Reverse Causal Forecasting (RCF)](https://github.com/denis-linux/methodology/blob/main/reverse-causal-forecasting.md).
+
+```mermaid
+flowchart LR
+ A[Observed outcome] --> B[Candidate antecedents]
+ B --> C[Original need]
+ C --> D[Alternative inventions]
+ A --> E[Next consumer and unmet need]
+ E --> D
+ D --> F[Forward scenarios and independent tests]
+```
+
+Evaluate forecasting with chronological holdouts, prospective tests, leakage controls, simple baselines, Brier score and calibration; evaluate invention by independently confirmed needs and useful prototypes. Plausibility is not probability.
+
+### Distributed RHIA and novelty research
+
+Independent recursive helpers can run concurrently on separate CPU/GPU machines; dependent tasks follow a DAG. Use structured task/result contracts, authenticated transport, worker discovery, checkpoints, bounded retries and resource-aware scheduling. Compare one large model, distributed agents, RHIA without skill learning and RHIA with verified skill reuse at matched quality across 1, 2, 4 and 8 nodes. Measure latency, throughput, compute, energy, memory, network overhead and recovery. Prior-art candidates include AgentScope, ReDel, Voyager and LLM cascades; distributed agents and recursive delegation are not novel by themselves. The combined adaptive scheduling and verified skill reuse mechanism is a research hypothesis, not a proven original contribution.
+
 ## Research plan
 
 First classify fundamental cognitive operations, then compose specialist roles and finally choose implementations. Compare a monolithic model with tools against direct routing, cascades and dynamic delegation. Measure correctness, total tokens, CPU/GPU time, memory, latency, coordination overhead, failures and reuse. Test each component through ablation. A larger number of agents is not evidence of improvement.
