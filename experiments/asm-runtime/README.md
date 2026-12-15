@@ -1,6 +1,6 @@
 # llm.asm — experimental NeuroProcessor runtime
 
-Status: candidate for research, not an adopted AGI component. No performance results on our hardware yet.
+Status: candidate for research, not an adopted AGI component. First CPU benchmark completed; see Results.
 
 Upstream: [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm).
 
@@ -41,5 +41,5 @@ bash bench-cpu.sh
 
 ## Results / Результаты
 
-Pending first server run. No measured improvement claimed.
+[Experiment 01 results — 2026-12-15](results-2026-12-15.md): best observed decode +3.17% at 4 vs 8 configured threads; slower prefill. Exploratory result; parallel workload and quality validation pending.
 
