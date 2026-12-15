@@ -25,3 +25,13 @@ Architecture: Advisor → task → Programmer runner → OpenHands SDK → exist
 Security: local workspace is NOT a sandbox. The terminal runs with the OS user's permissions; prompt restrictions do not enforce isolation. Run only on a dedicated unprivileged account or inside an isolated container without secrets and with restricted network access. Do not use root or mount sensitive host folders. Explicit opt-in is required. Timeout is not a resource/security sandbox. Review results before integrating or publishing.
 
 Installer checks dependency consistency and Python tool imports via --help. End-to-end model calls and code execution remain untested on target hardware.
+
+## Install all Advisor components
+
+Download the dispatcher and run it (no manual clone required):
+
+```bash
+curl -fL 'https://raw.githubusercontent.com/denis-linux/AGI/main/source%20code/advisor/install/0-install-list.sh' -o 0-install-list.sh && bash 0-install-list.sh
+```
+
+Review downloaded scripts before execution; main is mutable. The dispatcher uses a temporary checkout if no numbered installers are beside it, runs regular files named `1-install-*.sh`, `2-install-*.sh`, etc. in version order, checks Bash syntax first, skips itself and stops at the first failure. Use `--list` to preview. From an existing checkout run `bash "source code/advisor/install/0-install-list.sh"`. Local checkout uses local files, not automatic updates. Future installers must follow the numbered naming convention and should be safe to rerun. No LLM is installed by the current programmer installer.
