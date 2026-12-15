@@ -2,6 +2,10 @@
 
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
 
+## Methodology-driven experience architecture
+
+The new [methodology integration specification](METHODOLOGY-INTEGRATION.md) maps all 62 numbered methodology entries and three supplementary methods to RHIA, with explicit semantic preprocessing (SDM/NCO), own and scientific experience mining (EEA/AEM-2/SEE), error and successful-path memory (REDI/EDM-2), bidirectional causal evolution (BER), skill compilation (RSE/RAC/RASI) and evolutionary improvement (IRI). These reuse existing processors and preserve the canonical three tiers. The specification defines contracts, validation gates, a staged implementation roadmap and benchmarks; it is not an implemented capability.
+
 ## Neuroprocessor-centric cognitive architecture
 
 The central unit of AGI is a logical neuroprocessor, not a particular LLM. Specialized processors cover understanding, methodology selection, memory, attention, logic, causality, optimization, planning, forecasting, algorithm creation, automation, research, verification and metacognition.
