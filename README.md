@@ -665,3 +665,8 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## Интеграция с автономным исполнителем
 [Architecture: PUA integration](https://github.com/denis-linux/architecture/blob/main/docs/11-professional-unit-architecture.md) — отображение LLM1/LLM2, CCS, OpenViking, навыков и проверки на существующие Controller, TAP, Executor, Verifier и Learner. AGI остаётся каноническим источником контрактов.
+
+
+## Existing Narrowly Specialized AI Models
+
+[Python and C specialist model catalog](NARROWLY-SPECIALIZED-AI-MODELS.md) — 15 candidate language-focused models, source links, parameter counts, estimated weight sizes and unmeasured speed ranges, edge deployment shortlist and independent benchmark protocol. Research snapshot; model claims and local performance require verification.
