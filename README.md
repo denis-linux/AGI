@@ -1,5 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
+> **Актуальный приоритет (16.12.2026):** [MDI/1 — мобильный распределённый интеллект](MOBILE-DISTRIBUTED-INTELLIGENCE.md) задаёт основную инженерную цель: автономная работа на телефоне, минимизация контекстных и сетевых затрат, общие веса и логические юниты, опциональный кластер. Более ранние указания на обязательный большой Professor, сервер или отдельную модель на сотрудника не являются требованиями. Иерархия разрешений Mini-AI → Assist → Advisor сохраняется. [Научные гипотезы и проверка новизны](SCIENTIFIC-GAP-RESEARCH.md) — вторичное направление; результаты пока не подтверждены.
+
+
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
 
 
@@ -16,7 +19,7 @@
 - [CBC — бюджет и сжатие контекста](CONTEXT-BUDGET-AND-COMPRESSION.md): OpenViking context assembler, LLMLingua, сохранение критических фактов, контроль токенов.
 - [NPS — навыки нейропроцессора](NEUROPROCESSOR-SKILLS.md): Agent Skills, MCP, проверенные алгоритмы, инструменты и обучение на опыте.
 
-Эти спецификации задают приоритет реализации одного физического юнита. Множество сотрудников означает множество логических профилей опыта, не множество загруженных моделей. Кластер — последующая оптимизация. Статус: проект, не реализовано.
+Эти спецификации задают приоритет реализации одного физического юнита. Множество сотрудников означает множество логических профилей опыта, не множество загруженных моделей. Кластер — ключевое направление масштабирования после MVP одного юнита. Статус: проект, не реализовано.
 
 ## Functional intelligence and affect
 
@@ -115,7 +118,7 @@ See [Distributed Context Network](DISTRIBUTED-CONTEXT.md) for the protocol, sili
 
 ## Edge RHIA — CPU Professor + GPU Mini-AI
 
-The initial deployment target is a single local workstation: Intel Xeon E5-2697 v4 (18 cores / 36 threads, AVX2/FMA), 64 GB RAM and NVIDIA RTX 3050 8 GB. The Professor is a high-capability quantized LLM resident in host RAM, with a large context budget and access to tools. GPU workers are compact task-specialized models, not miniature general-purpose professors. This is the initial Edge deployment profile of RHIA, not a universal hardware placement rule.
+The initial development and simulation testbed (not the final deployment target) is a single local workstation: Intel Xeon E5-2697 v4 (18 cores / 36 threads, AVX2/FMA), 64 GB RAM and NVIDIA RTX 3050 8 GB. The Professor is a high-capability quantized LLM resident in host RAM, with a large context budget and access to tools. GPU workers are compact task-specialized models, not miniature general-purpose professors. This is the initial Edge deployment profile of RHIA, not a universal hardware placement rule.
 
 ```mermaid
 flowchart TD
