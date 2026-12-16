@@ -13,3 +13,5 @@
 Новый план: [External Attention Engine](external-attention/README.md) — внешнее внимание и обучение через память без изменения весов.
 
 Статус: проект, локальная проверка не проведена.
+
+- [External Attention Engine](external-attention/README.md) — непрерывное обучение через внешнюю память, план реализации.
