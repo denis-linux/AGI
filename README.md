@@ -2,6 +2,14 @@
 
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
 
+## CCS / CBC / NPS — основной цикл одного юнита
+
+- [CCS — циклическое переключение опыта](CYCLIC-CONTEXT-SWITCHING.md): одна LLM, сменяемые контексты, управляющий цикл и состояние задачи.
+- [CBC — бюджет и сжатие контекста](CONTEXT-BUDGET-AND-COMPRESSION.md): OpenViking context assembler, LLMLingua, сохранение критических фактов, контроль токенов.
+- [NPS — навыки нейропроцессора](NEUROPROCESSOR-SKILLS.md): Agent Skills, MCP, проверенные алгоритмы, инструменты и обучение на опыте.
+
+Эти спецификации задают приоритет реализации одного физического юнита. Множество сотрудников означает множество логических профилей опыта, не множество загруженных моделей. Кластер — последующая оптимизация. Статус: проект, не реализовано.
+
 ## Functional intelligence and affect
 
 [Functional Intelligence Architecture (FIA)](FUNCTIONAL-INTELLIGENCE.md) integrates reasoning, forward prediction, retrodiction, functional affect, bounded goal selection, verification and experience in existing RHIA tiers. Includes primary scientific references, module contracts, CPU-first implementation and ablation benchmark protocols. Research proposal, not implemented.
