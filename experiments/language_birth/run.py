@@ -14,7 +14,7 @@ root=Path(a.out).resolve(); root.mkdir(parents=True,exist_ok=True)
 if not os.environ.get('LB_ENV'):
     env=root/'.venv'; exe=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
     if not exe.exists(): venv.EnvBuilder(with_pip=True).create(env)
-    subprocess.check_call([str(exe),'-m','pip','install','torch','datasets','tokenizers'])
+    subprocess.check_call([str(exe),'-m','pip','install','torch','datasets==3.6.0','tokenizers==0.21.4'])
     os.environ['LB_ENV']='1'
     os.execv(str(exe),[str(exe),str(Path(__file__).resolve()),*sys.argv[1:]])
 import torch
