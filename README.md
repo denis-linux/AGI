@@ -670,3 +670,8 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Existing Narrowly Specialized AI Models
 
 [Python and C specialist model catalog](NARROWLY-SPECIALIZED-AI-MODELS.md) — 15 candidate language-focused models, source links, parameter counts, estimated weight sizes and unmeasured speed ranges, edge deployment shortlist and independent benchmark protocol. Research snapshot; model claims and local performance require verification.
+
+
+## Developers — progressive AI development team
+
+[Developer role directory](developers/README.md) — candidate comparisons, strengths, limitations, resource estimates and acceptance tests for [Python developer](developers/PYTHON-DEVELOPER.md), [C developer](developers/C-DEVELOPER.md) and [technical lead](developers/TEAM-LEAD.md). Proposed deployment tiers; local performance unvalidated.
