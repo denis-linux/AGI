@@ -658,3 +658,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## Sequential Dialogue Learning (SDL)
 [Интеграция в ИИ-сотрудника](EXPERIENCE-DRIVEN-AI-EMPLOYEE.md) — последовательный импорт опыта из диалогов, версионируемые правила и checkpoint, независимая проверка и повторное использование в RHIA. Проект.
+
+## Интеграция с автономным исполнителем
+[Architecture: PUA integration](https://github.com/denis-linux/architecture/blob/main/docs/11-professional-unit-architecture.md) — отображение LLM1/LLM2, CCS, OpenViking, навыков и проверки на существующие Controller, TAP, Executor, Verifier и Learner. AGI остаётся каноническим источником контрактов.
