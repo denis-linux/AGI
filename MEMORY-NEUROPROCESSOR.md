@@ -76,3 +76,6 @@ A: OpenViking напрямую без оператора. B: Qwen3-4B Q4_K_M + O
 [EAE](implementation/external-attention/README.md) расширяет MNP циклом извлечения опыта после диалога, верификацией и фиксированным бюджетом retrieval. OpenViking первый кандидат, Mem0 альтернативный. Не новый уровень RHIA.
 
 Статус: проект, локальная проверка не проведена.
+
+## Внешнее внимание и накопление опыта
+[External Attention Engine](implementation/external-attention/README.md) расширяет MNP циклом записи уроков после диалога, сохраняя MNP/1, ACL и фиксированный бюджет. Не изменяет веса и не отменяет проверку оригиналов.
