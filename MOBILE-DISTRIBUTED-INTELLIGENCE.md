@@ -1,18 +1,20 @@
 # Mobile Distributed Intelligence (MDI/1)
 
-> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
+> **Canonical AU/1:** [Autonomous Unit](AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
+
+> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
 Status: proposed, not implemented. Primary engineering goal: offline mobile intelligence with optional horizontal scaling, minimal context and communication cost. Scientific novelty is secondary and unproven.
 
 ## Architecture
-Logical Unit = role + task state + memory references + permissions + budget. Physical runtime shares model weights across units; active KV caches remain separate and bounded. CPU handles scheduling, tools and lookup; CPU/GPU/NPU inference placement is benchmark-driven. A million logical units is not a million simultaneous models or mathematical neurons. Phone-only mode must work without server; LAN and WAN are optional extensions.
+Logical Unit = role + task state + memory references + permissions + budget. Each Unit runs its own local LLM and private database; optional co-location may share immutable weights, never inference state or personal memory. CPU handles scheduling, tools and lookup; CPU/GPU/NPU inference placement is benchmark-driven. A million logical units is not a million simultaneous models or mathematical neurons. Phone-only mode must work without server; LAN and WAN are optional extensions.
 Preserve Mini-AI → Assist → Advisor permissions: deterministic tools and retrieval at all tiers, generative peer delegation only Advisor. Memory operator defaults to deterministic search, optional model subject to tier policy. Existing FNA/CCS/CBC/OEL remain subordinate mechanisms. No mandatory large Professor or cloud.
 ```mermaid
 flowchart TD
  U[Phone request] --> R[Router and budget]
  R --> K{Verified skill?}
  K -->|yes| T[Deterministic executor]
- K -->|no| N[Shared neural runtime]
- N <--> M[Memory operator and local cache]
+ K -->|no| N[Unit-local LLM]
+ N <--> M[Private Unit database and memory operator]
  N --> D[Bounded task DAG]
  D --> W[Local or remote workers]
  W --> V[Verify and aggregate]
@@ -39,7 +41,7 @@ Illustrative 100 regions × 100 groups × 100 logical units = 1M. Sharded capabi
 ## Capacity and peaks
 R=N*a*r*f requests/s; payload traffic R*(request_bytes+response_bytes); WAN fraction (1-locality)*traffic. Example N=1M,a=.1,r=5,f=2,256 bytes each direction: 1M requests/s,512 MB/s aggregate payload,51.2 MB/s WAN at 90% locality. Excludes headers, replication, retries, discovery. At all active multiply by 10. Fanout 3 at depth 8 yields 6561 tasks at that level; total 9841 including root. Queue stability requires arrival rate below measured service capacity; track p95/p99, queue age, utilization and packet rate. A small message can saturate packet processing before bandwidth. Compute and DB may dominate; do not assume server load negligible.
 Peak triggers: recursive fanout, cache misses, synchronized inference, completion fan-in, replication, model loads, failover and retries. Mitigation: global root budgets, bounded queues, backpressure, admission control, token buckets, circuit breakers, singleflight cache misses, jitter, batching, hierarchical reduction, reserve capacity and load shedding. Example root budget 100 descendants, depth 5, 1 MiB network, 10 LLM calls, 5s deadline, 2 retries; tune empirically, never copy full budget to children.
-Memory = shared weights + active KV + runtime + state + cache. 1M × 1 KiB = 1.024 GB raw state, excluding indexes and overhead. Store dormant states on disk; limit active contexts and thermal load. Android background restrictions and battery must be tested.
+Memory per host = resident model weights + active KV + runtime + private Unit databases + state + cache. 1M × 1 KiB = 1.024 GB raw state, excluding indexes and overhead. Store dormant states on disk; limit active contexts and thermal load. Android background restrictions and battery must be tested.
 ## Implementation and tests
 Candidates: llama.cpp/MNN/ExecuTorch/LiteRT/ONNX Runtime Mobile; SQLite FTS5/BM25/OpenViking, USearch/FAISS; TCP/QUIC, NATS/libp2p/Kademlia; OpenTelemetry/Prometheus; SimPy/ns-3. Choose by measured results, not mandatory dependencies.
 Stages: one Unit on Xeon/RTX3050; 10 logical units; 1000 logical units; Android offline; multiple devices; 100k and 1M simulated units; verified skill reuse. Simulated nodes do not establish physical scalability.
