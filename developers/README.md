@@ -1,5 +1,7 @@
 # Developers — AI development team
 
+> [DUNA/1 — Departmental Unit Network](../DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
+
 Three independently deployable role profiles with progressive candidate selection. Research snapshot 2026-12-16.
 
 | Role | Profile | Initial candidate | Alternative |
