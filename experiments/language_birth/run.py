@@ -4,15 +4,19 @@ import os,sys,subprocess,venv,argparse,json,time,random,itertools,re,urllib.requ
 from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument('--steps',type=int,default=20000)
-p.add_argument('--rounds',type=int,default=3)
+p.add_argument('--rounds',type=int,default=8)
 p.add_argument('--out',default='language_results')
 p.add_argument('--device',default='auto')
 p.add_argument('--smoke',action='store_true')
 p.add_argument('--ollama-model',default='')
+p.add_argument('--seeds',type=int,default=3)
+p.add_argument('--loss-tolerance',type=float,default=.05)
 a=p.parse_args()
+if a.seeds<1 or a.rounds<1: p.error('positive seeds and rounds required')
 root=Path(a.out).resolve(); root.mkdir(parents=True,exist_ok=True)
+root=root/'v2'; root.mkdir(exist_ok=True)
 if not os.environ.get('LB_ENV'):
-    env=root/'.venv'; exe=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+    env=root.parent/'.venv'; exe=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
     if not exe.exists(): venv.EnvBuilder(with_pip=True).create(env)
     subprocess.check_call([str(exe),'-m','pip','install','torch','datasets==3.6.0','tokenizers==0.21.4'])
     os.environ['LB_ENV']='1'
@@ -35,7 +39,7 @@ def example(c,k):
     q,ans=[(f'What does {n} have?',o),(f'What color is the {o}?',col),(f'Where is {n}?',loc)][k]
     return f'{n} has a {col} {o}. {n} is in the {loc}. Question: {q} Answer:',ans
 records=[q+' '+ans+'.' for c in cases[900:] for k in range(3) for q,ans in [example(c,k)]]
-cache=root/'stories.json'
+cache=root.parent/'stories.json'
 if a.smoke: stories=['Once upon a time a cat played in a garden.']*20
 elif cache.exists(): stories=json.loads(cache.read_text())
 else:
@@ -90,7 +94,11 @@ def run(cfg,label,seed=42,final=False):
             scores,samples=assess(m,cases[:12] if a.smoke else cases[:300])
             m.eval()
             with torch.no_grad():
-                x,y=batch(val,torch.Generator().manual_seed(999),8); loss=float(F.cross_entropy(m(x).flatten(0,1),y.flatten()))
+                vg=torch.Generator().manual_seed(999)
+                losses_val=[]
+                for _ in range(1 if a.smoke else 8):
+                    x,y=batch(val,vg,8); losses_val.append(float(F.cross_entropy(m(x).flatten(0,1),y.flatten())))
+                loss=sum(losses_val)/len(losses_val)
             m.train()
             elapsed=time.perf_counter()-start
             log(dict(run=label,step=step,seconds=elapsed,tokens=step*B*T,scores=scores,val_loss=loss,examples=samples))
@@ -99,11 +107,12 @@ def run(cfg,label,seed=42,final=False):
                 result=dict(config=cfg,seconds=elapsed,step=step,quality=min(scores),loss=loss,passed=streak>=3)
                 if final:
                     result['holdout'],_=assess(m,cases[300:900])
+                    result['holdout_loss']=loss
                 torch.save(m.state_dict(),root/(label+'.pt'))
                 return result
         if step==limit: break
         ratio=cfg['mix']
-        if cfg['curriculum']: ratio=ratio*min(1,(step+1)/max(1,limit*.2))
+        if cfg['curriculum']: ratio=ratio*(.5+.5*min(1,(step+1)/500))
         x,y=batch(facts if rng.random()<ratio else books,g)
         opt.zero_grad(set_to_none=True)
         logits=m(x); losses=F.cross_entropy(logits.flatten(0,1),y.flatten(),reduction='none')
@@ -127,27 +136,72 @@ def propose(text,cfg):
         except Exception as e: print('Ollama proposal failed:',e,flush=True)
     if not choices: return None,'No applicable rule'
     k,v,why=choices[0]; return {**cfg,k:v},why
+# Paired multi-seed search with a random-search control and persistent deduplication.
+import statistics,hashlib
 base=dict(lr=.0005,mix=.5,curriculum=False,hard=False)
-best=run(base,'baseline')
-# Public-domain source books; download only after baseline.
-for i in range(a.rounds):
-    book=[('How to Study',16286),('The Art of War',132),('The Practice of the Presence of God',5657)][i%3]
-    if a.smoke: text='practice gradual error'
-    else:
-        path=root/('book_'+str(book[1])+'.txt')
+seeds=list(range(42,42+(1 if a.smoke else a.seeds)))
+space=list(dict(lr=l,mix=m,curriculum=c,hard=h) for l,m,c,h in itertools.product([.0003,.0005,.001],[.35,.5,.65,.8],[False,True],[False,True]))
+def key(c): return json.dumps(c,sort_keys=True)
+signature=hashlib.sha256(json.dumps(dict(steps=a.steps,seeds=seeds,device=dev,smoke=a.smoke,torch=torch.__version__,stories=hashlib.sha256(json.dumps(stories).encode()).hexdigest()),sort_keys=True).encode()).hexdigest()[:16]
+memory=root/('memory_'+signature+'.json')
+archive=json.loads(memory.read_text()) if memory.exists() else {}
+def persist():
+    tmp=memory.with_suffix('.tmp'); tmp.write_text(json.dumps(archive,indent=2)); tmp.replace(memory)
+def evaluate(c):
+    k=key(c)
+    if k in archive: return archive[k]
+    label=signature+'_'+hashlib.sha256(k.encode()).hexdigest()[:12]
+    rows=[run(c,label+'_'+str(seed),seed=seed) for seed in seeds]
+    result=dict(config=c,runs=rows,seconds=statistics.median(r['seconds'] for r in rows),step=statistics.median(r['step'] for r in rows),loss=statistics.mean(r['loss'] for r in rows),quality=min(r['quality'] for r in rows),passed=all(r['passed'] for r in rows))
+    archive[k]=result; persist(); return result
+baseline=evaluate(base)
+def eligible(r):
+    return r['passed'] and r['loss']<=baseline['loss']*(1+a.loss_tolerance)
+def score(r):
+    return (eligible(r),-r['step'] if eligible(r) else r['quality'],-r['seconds'] if eligible(r) else -r['loss'])
+def choose(old,new): return new if score(new)>score(old) else old
+# Local sources may be added as plain text in books/. Gutenberg IDs are fallback sources.
+sources=[]
+for path in sorted(Path('books').glob('*.txt')):
+    sources.append((str(path),path.read_text(errors='replace')))
+for ident in [16286,132,5657,1342,11,84,98,1661,174,76]:
+    if a.smoke: sources.append((str(ident),'practice gradual error')); continue
+    path=root.parent/('book_'+str(ident)+'.txt')
+    try:
         if not path.exists():
-            try:
-                with urllib.request.urlopen(f'https://www.gutenberg.org/cache/epub/{book[1]}/pg{book[1]}.txt',timeout=60) as r: path.write_bytes(r.read())
-            except Exception as e: log(dict(book=book,error=str(e))); continue
-        text=path.read_text(errors='replace')
-    candidate,reason=propose(text,best['config'])
-    if candidate is None: log(dict(book=book,reason=reason)); continue
-    trial=run(candidate,f'candidate_{i}')
-    accepted=rank(trial)>rank(best)
-    log(dict(book=book,reason=reason,accepted=accepted,baseline=best,candidate=trial))
-    if accepted: best=trial
-    (root/'best.json').write_text(json.dumps(best,indent=2))
-# Independent confirmation on a fresh initialization; holdout not used in search.
-confirmed=run(best['config'],'confirmation',seed=43,final=True)
-(root/'result.json').write_text(json.dumps(dict(selected=best,confirmation=confirmed),indent=2))
+            with urllib.request.urlopen(f'https://www.gutenberg.org/cache/epub/{ident}/pg{ident}.txt',timeout=30) as r: path.write_bytes(r.read())
+        sources.append((str(ident),path.read_text(errors='replace')))
+    except Exception as e: log(dict(source=ident,error=str(e)))
+rules=[('practice|repeat|habit|exercise','mix',[.65,.8],'practice'),('gradual|simple|step|begin','curriculum',[True],'progression'),('error|mistake|failure|difficult','hard',[True],'error focus'),('slow|careful|patience','lr',[.0003],'careful progress'),('quick|speed|rapid','lr',[.001],'rapid progress')]
+best=baseline; guided_seen={key(base)}; control_seen={key(base)}
+control=baseline; rng=random.Random(731)
+for i in range(a.rounds):
+    proposals={}
+    for source,body in sources:
+        for pattern,k,values,reason in rules:
+            if re.search(pattern,body,re.I):
+                for v in values:
+                    c={**best['config'],k:v}
+                    if key(c) not in guided_seen: proposals.setdefault(key(c),(c,source,reason))
+    if a.ollama_model and sources:
+        source,body=sources[i%len(sources)]
+        c,reason=propose(body,best['config'])
+        if c and key(c) not in guided_seen: proposals={key(c):(c,source,reason),**proposals}
+    if not proposals: break
+    c,source,reason=next(iter(proposals.values()))
+    guided_seen.add(key(c)); trial=evaluate(c)
+    old=best; best=choose(best,trial)
+    log(dict(arm='guided',round=i,source=source,reason=reason,accepted=best is not old,candidate=trial))
+    options=[c for c in space if key(c) not in control_seen]
+    if not options: break
+    c=rng.choice(options); control_seen.add(key(c)); trial=evaluate(c)
+    control=choose(control,trial)
+    log(dict(arm='random_control',round=i,candidate=trial))
+    (root/'best.json').write_text(json.dumps(dict(guided=best,control=control,baseline=baseline),indent=2))
+# Independent paired seeds and untouched combination holdout, for all arms.
+confirmation={}
+for arm,r in [('baseline',baseline),('guided',best),('control',control)]:
+    confirmation[arm]=[run(r['config'],signature+'_final_'+arm+'_'+str(seed),seed=seed,final=True) for seed in range(142,142+len(seeds))]
+result=dict(baseline=baseline,guided=best,control=control,confirmation=confirmation,guided_trials=len(guided_seen)-1,control_trials=len(control_seen)-1,loss_tolerance=a.loss_tolerance)
+(root/'result.json').write_text(json.dumps(result,indent=2))
 print('Finished:',root)
