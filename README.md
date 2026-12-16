@@ -691,3 +691,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 
 [Universal Experience Evolution](UNIVERSAL-EXPERIENCE-EVOLUTION.md)
+
+## Optimization — mobile and embedded inference
+[Optimization catalog](optimization/README.md) · [SBGS/1 — Semantic Block Generation and Selection](optimization/semantic-block-generation.md): adaptive word/phrase/response selection for human input and locally verified semantic-block IDs/templates for avoiding repeated decode where possible. Preserves AU/MDI and tier permissions; latency, energy and semantic fidelity require matched-quality benchmarks. Proposed, not implemented.
