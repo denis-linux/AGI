@@ -681,3 +681,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## OEL — масштабируемое усвоение опыта
 [Out-of-core Experience Learning](OUT_OF_CORE_EXPERIENCE_LEARNING.md): потоковый импорт, полный обход, RLM, внешняя память и проверяемые навыки. Проект расширения CCS/CBC/FNA, не реализовано.
+
+
+[Universal Experience Evolution](UNIVERSAL-EXPERIENCE-EVOLUTION.md)
