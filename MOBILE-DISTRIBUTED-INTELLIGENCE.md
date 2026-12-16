@@ -1,4 +1,6 @@
 # Mobile Distributed Intelligence (MDI/1)
+
+> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
 Status: proposed, not implemented. Primary engineering goal: offline mobile intelligence with optional horizontal scaling, minimal context and communication cost. Scientific novelty is secondary and unproven.
 
 ## Architecture
