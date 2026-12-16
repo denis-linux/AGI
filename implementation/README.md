@@ -15,3 +15,5 @@
 Статус: проект, локальная проверка не проведена.
 
 - [External Attention Engine](external-attention/README.md) — непрерывное обучение через внешнюю память, план реализации.
+
+- [Algorithm Discovery Engine](algorithm-discovery/README.md) — поиск алгоритмов через метрики, предпочтения, внимание и ассоциации.
