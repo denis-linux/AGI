@@ -629,3 +629,7 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Research frontier: adaptive procedural skills
 
 [Frontier-first incubation protocol](https://github.com/denis-linux/methodology/blob/main/knowledge-frontier-methodology.md) — start from verified limitations of existing work, generate hypotheses, test against strong baselines. Candidate research question: adaptive skill granularity and representation (whole procedure, subtask, executable tool) under a fixed LLM and resource budget. Compare against [SkillLearnBench](https://arxiv.org/abs/2604.20087), [ContinualSkillBench](https://arxiv.org/abs/2608.03874), [procedural memory](https://arxiv.org/abs/2606.23127) and [cross-task skill transfer](https://arxiv.org/abs/2608.20274). Measure held-out transfer, negative transfer, total learning/inference cost, latency and RAM; preserve RHIA tiers. Candidate only, novelty and experiments pending; initial search based on abstracts.
+
+## Experience-driven learning
+
+- [Experience-Driven AI Employee — постоянная память, обзор методов и план эксперимента](EXPERIENCE-DRIVEN-AI-EMPLOYEE.md)
