@@ -1,0 +1,23 @@
+# Local data and credentials
+.env
+.env.*
+!.env.example
+local/
+private-data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.gguf
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+runs/
+logs/
+.ov/
