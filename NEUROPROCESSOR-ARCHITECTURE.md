@@ -77,3 +77,11 @@ Use a shared task workspace and typed messages: goal, inputs, methodology IDs, e
 - MemGPT: https://arxiv.org/abs/2310.08560
 
 These are precedents, not proof of novelty or AGI capability.
+
+## CCS / CBC / NPS — основной цикл одного юнита
+
+- [CCS — циклическое переключение опыта](CYCLIC-CONTEXT-SWITCHING.md): одна LLM, сменяемые контексты, управляющий цикл и состояние задачи.
+- [CBC — бюджет и сжатие контекста](CONTEXT-BUDGET-AND-COMPRESSION.md): OpenViking context assembler, LLMLingua, сохранение критических фактов, контроль токенов.
+- [NPS — навыки нейропроцессора](NEUROPROCESSOR-SKILLS.md): Agent Skills, MCP, проверенные алгоритмы, инструменты и обучение на опыте.
+
+Эти спецификации задают приоритет реализации одного физического юнита. Множество сотрудников означает множество логических профилей опыта, не множество загруженных моделей. Кластер — последующая оптимизация. Статус: проект, не реализовано.
