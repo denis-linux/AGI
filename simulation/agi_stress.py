@@ -33,13 +33,15 @@ def run(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name,default,typ in [('max-units',1000000,int),('growth',1.25,float),('router',100,float),('mbps',1,float),('bytes',1024,int),('external',6,float),('llm-seconds',1,float),('rag-seconds',.05,float),('target',.75,float)]: p.add_argument('--'+name,default=default,type=typ)
-    p.add_argument('--output',default='agi_report.json');a=p.parse_args()
+    p.add_argument('--output',default=str(Path.home() / 'Downloads' / 'agi_report.json'));a=p.parse_args()
     if not all(math.isfinite(x) and x>0 for k,x in vars(a).items() if k!='output') or a.growth<=1 or not 0<a.target<1: p.error('positive finite parameters, growth > 1, target between 0 and 1 required')
     rows=run(a)
     summary=[]
     for rate in (1,6,30,60,300):
         subset=[r for r in rows if r['peer_calls_per_unit_min']==rate]
         summary.append({'rate':rate,'first_sampled_bottleneck':next((r for r in subset if r['bottlenecks']),None),'last_stable_sample':max((r['units'] for r in subset if r['stable_after']),default=None),'final':subset[-1]})
-    Path(a.output).write_text(json.dumps({'model':'ideal sharded fluid capacity; no measured latency, recursive calls or hardware constraints','config':vars(a),'summary':summary,'rows':rows},indent=2),encoding='utf-8')
-    print('Report:',a.output)
+    output = Path(a.output).expanduser().resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({'model':'ideal sharded fluid capacity; no measured latency, recursive calls or hardware constraints','config':vars(a),'summary':summary,'rows':rows},indent=2),encoding='utf-8')
+    print('Полный путь к отчёту:', output)
 if __name__=='__main__': main()
