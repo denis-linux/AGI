@@ -675,3 +675,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Developers — progressive AI development team
 
 [Developer role directory](developers/README.md) — candidate comparisons, strengths, limitations, resource estimates and acceptance tests for [Python developer](developers/PYTHON-DEVELOPER.md), [C developer](developers/C-DEVELOPER.md) and [technical lead](developers/TEAM-LEAD.md). Proposed deployment tiers; local performance unvalidated.
+
+## Experience-driven response generation (IRG/1)
+[Бесконечная генерация ответа](RESPONSE-GENERATION.md): retrieval of human response experience, intention-driven revision and verification, bounded internal iteration and actual dialogue feedback. Proposed module preserving Mini-AI → Assist → Advisor. [Scientific novelty search protocol](https://github.com/denis-linux/algorithm-factory/blob/main/SCIENTIFIC_NOVELTY_ALGORITHM.md) is available for research tasks; no implemented capability claimed.
