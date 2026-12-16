@@ -50,3 +50,7 @@ On the Xeon/64 GB RAM/RTX 3050 8 GB edge system, start with one small shared LLM
 ## Benchmark plan
 
 Compare standard RAG, exhaustive shard broadcast, and indexed agent routing at matched corpus and questions. Measure evidence recall, multi-hop accuracy, false-negative rate, source fidelity, coverage, latency, total tokens and peak RAM/VRAM. Include absent facts and contradictory sources. The proposal is not implemented or benchmarked yet; no claim of novelty over distributed retrieval or multi-agent QA.
+
+## Implementation continuation: HTMA
+
+For raw workplace dialogue ingestion, specialized experience units, adaptive routing, source-backed instructions and a staged local RTX 3050 MVP, follow [HTMA implementation specification](HIERARCHICAL-TRANSACTIVE-MEMORY.md). HTMA extends DCN while preserving the canonical RHIA tiers; its prototype is not yet implemented.
