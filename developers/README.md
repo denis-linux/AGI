@@ -1,6 +1,8 @@
 # Developers — AI development team
 
-> [DUNA/1 — Departmental Unit Network](../DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
+> **Canonical AU/1:** [Autonomous Unit](../AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
+
+> [DUNA/1 — Departmental Unit Network](../DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
 
 Three independently deployable role profiles with progressive candidate selection. Research snapshot 2026-12-16.
 
