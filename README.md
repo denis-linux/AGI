@@ -71,6 +71,11 @@ flowchart TD
 
 Assist reasons and uses software, not a team of LLMs. Semantic encoders and rerankers are allowed as non-generative retrieval tools. Advisor is the first tier with LLM-to-LLM delegation; specialists may use separate models or later share weights with independent contexts. Edge candidates: Qwen3-0.6B for Mini-AI, Qwen3-4B/8B for Assist, CPU Qwen3-32B Professor for Advisor; GPU workers scheduled within VRAM limits. FunctionGemma/xLAM can serve tier 1 or Advisor, not as nested LLMs within Assist. Coder/Math/generative VLM specialists belong to Advisor. Hardware placement remains benchmark-dependent. See [Russian hierarchy specification](TIERS.ru.md).
 
+
+## Memory Neuroprocessor (MNP) — первый юнит памяти
+
+[Спецификация MNP/1](MEMORY-NEUROPROCESSOR.md): один LLM-оператор + готовый OpenViking MCP, смена контекста на одной физической модели, доказательный протокол, проверка цитат, выбор модели по тестам и локальная сборка. OpenViking-first: этот документ задаёт приоритетный MVP вместо самописной базы HTMA. Не реализовано и не протестировано.
+
 ## Hierarchical Transactive Memory Architecture (HTMA)
 
 [HTMA — иерархическая память практического опыта и инструкция сборки](HIERARCHICAL-TRANSACTIVE-MEMORY.md): превращает разрешённые рабочие переписки в инструкции, контакты и инструменты, распределяет опыт по логическим юнитам и маршрутизирует вопросы через существующую RHIA/DCN иерархию. Содержит первоисточники TMS, RAPTOR, MemGPT, RLM, GraphRAG, контракты данных, порядок реализации, команды запуска локальной LLM на RTX 3050 и критерии тестирования. Начни реализацию памяти с этого документа; не устанавливай все исследовательские компоненты сразу. Спецификация, не готовая программа.
