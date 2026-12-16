@@ -678,3 +678,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## Experience-driven response generation (IRG/1)
 [Бесконечная генерация ответа](RESPONSE-GENERATION.md): retrieval of human response experience, intention-driven revision and verification, bounded internal iteration and actual dialogue feedback. Proposed module preserving Mini-AI → Assist → Advisor. [Scientific novelty search protocol](https://github.com/denis-linux/algorithm-factory/blob/main/SCIENTIFIC_NOVELTY_ALGORITHM.md) is available for research tasks; no implemented capability claimed.
+
+## OEL — масштабируемое усвоение опыта
+[Out-of-core Experience Learning](OUT_OF_CORE_EXPERIENCE_LEARNING.md): потоковый импорт, полный обход, RLM, внешняя память и проверяемые навыки. Проект расширения CCS/CBC/FNA, не реализовано.
