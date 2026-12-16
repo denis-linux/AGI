@@ -1,6 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
-> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
+> **Canonical AU/1:** [Autonomous Unit](AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
+
+> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
 
 > **Актуальный приоритет (16.12.2026):** [MDI/1 — мобильный распределённый интеллект](MOBILE-DISTRIBUTED-INTELLIGENCE.md) задаёт основную инженерную цель: автономная работа на телефоне, минимизация контекстных и сетевых затрат, общие веса и логические юниты, опциональный кластер. Более ранние указания на обязательный большой Professor, сервер или отдельную модель на сотрудника не являются требованиями. Иерархия разрешений Mini-AI → Assist → Advisor сохраняется. [Научные гипотезы и проверка новизны](SCIENTIFIC-GAP-RESEARCH.md) — вторичное направление; результаты пока не подтверждены.
 
@@ -405,7 +407,7 @@ flowchart TD
     G -->|Further work needed| D
     G -->|Accepted outcome| O["Response Generator"]
     O --> Y["Human"]
-    V -->|Reusable verified skill| M["Shared memory"]
+    V -->|Reusable verified skill| M["Private Unit memory"]
     M -.-> S
     classDef root fill:#174d78,color:#fff,stroke:#174d78
     classDef tool fill:#17654d,color:#fff,stroke:#17654d
