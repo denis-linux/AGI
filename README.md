@@ -633,3 +633,7 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 ## Experience-driven learning
 
 - [Experience-Driven AI Employee — постоянная память, обзор методов и план эксперимента](EXPERIENCE-DRIVEN-AI-EMPLOYEE.md)
+
+
+## Sequential Dialogue Learning (SDL)
+[Интеграция в ИИ-сотрудника](EXPERIENCE-DRIVEN-AI-EMPLOYEE.md) — последовательный импорт опыта из диалогов, версионируемые правила и checkpoint, независимая проверка и повторное использование в RHIA. Проект.
