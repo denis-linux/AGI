@@ -40,3 +40,7 @@ CCS — основной механизм исполнения одного юн
 [OpenViking](https://github.com/volcengine/OpenViking), [context layers](https://docs.openviking.ai/en/concepts/03-context-layers), [retrieval API](https://docs.openviking.ai/en/api/06-retrieval), [MemGPT](https://arxiv.org/abs/2310.08560), [RLM](https://arxiv.org/abs/2512.24601), [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md). Название CCS рабочее; новизна не установлена.
 ## Приёмка
 Одна загруженная генеративная модель, смена как минимум трёх тематических контекстов, исходная цель и доказательства сохраняются, старые нерелевантные данные отсутствуют в новом prompt, ни один запрос не превышает лимит. Проверить отсутствие решения, конфликт, ошибочную маршрутизацию, возврат, истощение бюджета, перезапуск, ACL. Сравнить с накоплением полной истории при одинаковой модели и вопросах. Никаких обещаний качества или ускорения без измерения.
+
+## Professional Unit Architecture (PUA)
+
+[Профессиональный юнит: LLM1 и оператор памяти](PROFESSIONAL-UNIT-ARCHITECTURE.md) — композиция профессий из существующих нейропроцессоров, детерминированная передача оригиналов, опциональная LLM2, подбор моделей по тестам, CCS и A2A. Приоритет: прямой OpenViking search/read, затем специализированная LLM2 только при измеренной необходимости. Проект.
