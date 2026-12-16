@@ -2,6 +2,10 @@
 
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
 
+## Professional Unit Architecture (PUA)
+
+[Профессиональный юнит: LLM1 и оператор памяти](PROFESSIONAL-UNIT-ARCHITECTURE.md) — композиция профессий из существующих нейропроцессоров, детерминированная передача оригиналов, опциональная LLM2, подбор моделей по тестам, CCS и A2A. Приоритет: прямой OpenViking search/read, затем специализированная LLM2 только при измеренной необходимости. Проект.
+
 ## CCS / CBC / NPS — основной цикл одного юнита
 
 - [CCS — циклическое переключение опыта](CYCLIC-CONTEXT-SWITCHING.md): одна LLM, сменяемые контексты, управляющий цикл и состояние задачи.
