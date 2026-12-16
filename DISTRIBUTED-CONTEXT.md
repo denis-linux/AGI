@@ -54,3 +54,11 @@ Compare standard RAG, exhaustive shard broadcast, and indexed agent routing at m
 ## Implementation continuation: HTMA
 
 For raw workplace dialogue ingestion, specialized experience units, adaptive routing, source-backed instructions and a staged local RTX 3050 MVP, follow [HTMA implementation specification](HIERARCHICAL-TRANSACTIVE-MEMORY.md). HTMA extends DCN while preserving the canonical RHIA tiers; its prototype is not yet implemented.
+
+## CCS / CBC / NPS — основной цикл одного юнита
+
+- [CCS — циклическое переключение опыта](CYCLIC-CONTEXT-SWITCHING.md): одна LLM, сменяемые контексты, управляющий цикл и состояние задачи.
+- [CBC — бюджет и сжатие контекста](CONTEXT-BUDGET-AND-COMPRESSION.md): OpenViking context assembler, LLMLingua, сохранение критических фактов, контроль токенов.
+- [NPS — навыки нейропроцессора](NEUROPROCESSOR-SKILLS.md): Agent Skills, MCP, проверенные алгоритмы, инструменты и обучение на опыте.
+
+Эти спецификации задают приоритет реализации одного физического юнита. Множество сотрудников означает множество логических профилей опыта, не множество загруженных моделей. Кластер — последующая оптимизация. Статус: проект, не реализовано.
