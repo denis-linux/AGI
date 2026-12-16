@@ -1,4 +1,6 @@
 # Professional Unit Architecture (PUA) — профессиональный юнит AGI
+
+> **Canonical AU/1:** [Autonomous Unit](AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
 16.12.2026. Автор концепции: Денис Коновалов. Спецификация, не реализовано и не протестировано.
 
 ## Определение
