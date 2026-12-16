@@ -1,5 +1,7 @@
 # AGI — Strategic intelligence through recursive delegation
 
+> [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated collective learning. Extends MDI; preserves tier permissions. Proposed, not implemented.
+
 > **Актуальный приоритет (16.12.2026):** [MDI/1 — мобильный распределённый интеллект](MOBILE-DISTRIBUTED-INTELLIGENCE.md) задаёт основную инженерную цель: автономная работа на телефоне, минимизация контекстных и сетевых затрат, общие веса и логические юниты, опциональный кластер. Более ранние указания на обязательный большой Professor, сервер или отдельную модель на сотрудника не являются требованиями. Иерархия разрешений Mini-AI → Assist → Advisor сохраняется. [Научные гипотезы и проверка новизны](SCIENTIFIC-GAP-RESEARCH.md) — вторичное направление; результаты пока не подтверждены.
 
 
