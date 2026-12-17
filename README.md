@@ -737,3 +737,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## GAM/1 — игры как лаборатория интеллекта
 [Методология](https://github.com/denis-linux/methodology/blob/main/game-algorithm-transfer.md): извлекать алгоритмы из шахмат, го и других формальных сред, проверять перенос на новые задачи. Связано с AID и Simulation. Проект.
+
+## LAH/1 — применение интеллекта в жизни
+[Life Application Hub](https://github.com/denis-linux/algorithm-factory/blob/main/life-application-hub/README.md): алгоритм → конкретная реальная ситуация → действия → проверка → обучение переносу. Связано с AID, GAM, Simulation. Проект.
