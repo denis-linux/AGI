@@ -18,3 +18,6 @@ Scenario={actors, roles, goals, obligations, permissions, resources, observation
 ## Интеграция и тест
 SIS объединяет ESG/LSM/ML, RLT/ASG, RIM, GPE, HSI и SLA. AU/1, приватные БД и Mini-AI→Assist→Advisor сохраняются. World model — проверяемое приближение, не всезнающая копия мира. MVP: текстовые сценарии + JSON state/event log; затем существующий дискретно-событийный симулятор, если нужен. Сравнить обычный вопрос, ролевой prompt, структурированный SIS и исполнимую модель при равном бюджете. Метрики: точность решений, предсказаний, соблюдение ограничений, калибровка, перенос, стоимость и время. Проверить на независимых сценариях, включая ошибочные правила и несовпадение симуляции с реальностью. Не использовать симуляцию для принуждения людей. Статус: не реализовано и не измерено.
 EN: Situated decision simulation with explicit roles, constraints, state transitions and independently verified outcomes; use world models for planning rather than treating plausible stories as evidence.
+
+## SPE/1 — наблюдение, прогноз и исполнение
+[Simulation project](SIMULATION-PROJECT.md) расширяет SIS наблюдаемыми траекториями, ограниченным поиском будущих состояний и разрешённым исполнением через инструменты. Не обещает знать всё будущее.
