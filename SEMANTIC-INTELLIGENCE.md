@@ -31,3 +31,6 @@ flowchart TD
 ## Готовые направления
 Meta Large Concept Models https://github.com/facebookresearch/large_concept_model ; SONAR https://github.com/facebookresearch/SONAR ; Dense X Retrieval https://aclanthology.org/2024.emnlp-main.845/ ; RAPTOR https://arxiv.org/abs/2401.18059 ; LLMLingua https://github.com/microsoft/llmlingua . Это кандидаты для проверки применимости, не заявление новизны. Отличие HSI — комбинированная гипотеза адаптивного разрешения, коротких обозначений, локального словаря и task-level протокола.
 EN: Predict concepts rather than verbalize every intermediate step where feasible. Use versioned short semantic handles and adaptive resolution, retain source evidence, and benchmark full costs. Native concept prediction and ordinary LLM shorthand are distinct research tracks.
+
+## IFA/1 — интеллект прежде речи
+[IFA/1](INTELLIGENCE-FIRST-ARCHITECTURE.md) применяет HSI к управляющим контрактам, не ограничивая необходимое рассуждение двумя словами. Языковое оформление отделяется там, где это даёт проверенную экономию.
