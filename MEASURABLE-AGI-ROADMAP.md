@@ -18,3 +18,6 @@ Status: no new model training, no experiment run, no binary benchmark in this ta
 
 ## GPS/1 — navigation through research milestones
 [Goal, Plan, Signposts](https://github.com/denis-linux/methodology/blob/main/goal-to-execution-methodology.md): keep a coarse start-to-finish roadmap with verifiable milestones and an explicit next action. For AGI research: baseline reproduced → one new capability learned → transfer tested → cost optimized → independent evidence published. These are milestones, not achieved results. Replan on measured deviation; do not generate endless architecture without testing.
+
+## Long-term ASI direction
+[ASI research program](ASI-RESEARCH.md) integrates existing capability and improvement methodologies. First demonstrate individual learning, transfer and efficiency; then test the improvement loop. Broad human-expert comparisons require independent evidence. No demonstrated AGI or ASI.
