@@ -15,3 +15,6 @@ A small local process-learning environment with reversible actions and injected 
 ## Public alignment
 Keen research alignment remains historical/public evidence only. Do not infer inside roadmap or current team membership from old talks. Sutton/Javed new Oak Lab reported in 2026: https://sequoiacap.com/podcast/rich-sutton-and-khurram-javed-why-ai-models-stop-learning-and-how-to-start-it-again ; verify primary current affiliations before external outreach. Direction is independent.
 Status: no new model training, no experiment run, no binary benchmark in this task.
+
+## GPS/1 — navigation through research milestones
+[Goal, Plan, Signposts](https://github.com/denis-linux/methodology/blob/main/goal-to-execution-methodology.md): keep a coarse start-to-finish roadmap with verifiable milestones and an explicit next action. For AGI research: baseline reproduced → one new capability learned → transfer tested → cost optimized → independent evidence published. These are milestones, not achieved results. Replan on measured deviation; do not generate endless architecture without testing.
