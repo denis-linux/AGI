@@ -734,3 +734,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## PEL/1 — от запроса к проверенному результату без ручных промежуточных шагов
 [Simulation / PEL/1](SIMULATION-PROJECT.md): инструменты обмениваются результатами через контроллер, исправляют ошибки в пределах бюджета и прогнозируют альтернативы только при полезности. Guidance для человека и authorized execution для агента. Проект.
+
+## GAM/1 — игры как лаборатория интеллекта
+[Методология](https://github.com/denis-linux/methodology/blob/main/game-algorithm-transfer.md): извлекать алгоритмы из шахмат, го и других формальных сред, проверять перенос на новые задачи. Связано с AID и Simulation. Проект.
