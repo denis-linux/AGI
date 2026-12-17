@@ -1,5 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## From AGI architecture to ASI research
+[ASI research program](ASI-RESEARCH.md) — a long-term direction for measurable improvement of intelligence, including eight proposed capability units, recursive improvement methods, external experience, prediction and independent evaluation. Existing AGI architecture is preserved. Neither AGI nor ASI is demonstrated.
+
 ## Start here — what this project does
 **Problem:** how can an agent learn useful skills, choose reliable tools and solve unfamiliar tasks with limited computing resources? **Approach:** separate strategic reasoning, specialized execution, working memory, prediction and verification. **Status:** research architecture, not a demonstrated AGI. **Next experiment:** [real-time experience-driven learning](KEEN-RESEARCH-ALIGNMENT.md), using the existing attributed Physical Atari fork as a baseline. [Research map](https://github.com/denis-linux/denis-linux/blob/main/RESEARCH-MAP.md) explains the wider project family. Detailed specifications follow; their hypotheses are not measured results.
 
