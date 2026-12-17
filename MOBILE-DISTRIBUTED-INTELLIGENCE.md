@@ -1,5 +1,7 @@
 # Mobile Distributed Intelligence (MDI/1)
 
+> **Расширение 17.12.2026 — [HDI/1](HETEROGENEOUS-DISTRIBUTED-INTELLIGENCE.md):** мобильный режим является частным случаем гетерогенной сети любых авторизованных устройств. Телефоны, ноутбуки, серверы, ПК и IoT предоставляют специализированные инструменты; задачи распределяются по измеренным возможностям и исполняются параллельно при независимости. Offline phone-only сохраняется как режим, а не ограничение архитектуры.
+
 > **Canonical AU/1:** [Autonomous Unit](AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
 
 > [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
