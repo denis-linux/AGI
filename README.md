@@ -722,3 +722,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## Optimization — mobile and embedded inference
 [Optimization catalog](optimization/README.md) · [SBGS/1 — Semantic Block Generation and Selection](optimization/semantic-block-generation.md): adaptive word/phrase/response selection for human input and locally verified semantic-block IDs/templates for avoiding repeated decode where possible. Preserves AU/MDI and tier permissions; latency, energy and semantic fidelity require matched-quality benchmarks. Proposed, not implemented.
+
+## RIM/1 — двигатель вопросов и развитие потенциала
+[RIM/GPE](https://github.com/denis-linux/methodology/blob/main/infinite-recursive-improvement.md), [CDMM](https://github.com/denis-linux/methodology/blob/main/cross-domain-optimization.md): вопрос → независимое свидетельство → проверка → следующий пробел; поиск готовых механизмов в других науках. Интеграция: [методологии](METHODOLOGY-INTEGRATION.md). Не давить на источники и не подменять доказательства желаемым ответом; ограничивать бюджет.
