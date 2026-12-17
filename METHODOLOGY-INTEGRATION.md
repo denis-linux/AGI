@@ -200,3 +200,6 @@ Author: Denis Konovalov. Proposed; no claim of deployed superbrain or ideal perf
 
 ## RIM/1 — Question Engine and intelligence development
 RIM/GPE: identify evidence gaps, select informative questions, search independently and update the goal-aligned capability graph; stop on budget or sufficient evidence. CDMM: search domain-neutral failed steps across disciplines before proposing novelty. IFA/HSI: preserve necessary reasoning while offloading service work and exchanging versioned semantic handles. AID: language and programming foundations followed by verified cognitive operator curricula. SLA: adaptive lookahead, correct decisions before deadline, no skipped safety checks. Canonical [RIM/GPE](https://github.com/denis-linux/methodology/blob/main/infinite-recursive-improvement.md), [CDMM](https://github.com/denis-linux/methodology/blob/main/cross-domain-optimization.md), [IFA/SLA](INTELLIGENCE-FIRST-ARCHITECTURE.md), [AID](ALGORITHMIC-INTELLIGENCE-TRAINING.md). Existing tiers and AU/1 permissions unchanged; proposed, not implemented.
+
+## SIS/1 — situated simulation
+[Canonical specification](SITUATED-INTELLIGENCE-SIMULATION.md): world model, role and permission contracts, alternative state transitions, independent verification and reflection. Integrates ESG, RIM, GPE, HSI and SLA; no change to AU/1 or tier permissions. Proposed.
