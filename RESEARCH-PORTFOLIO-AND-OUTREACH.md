@@ -143,3 +143,6 @@ English eligibility inquiry (private, adapt actual location):
 Hello, I am a Linux systems engineer and independent AI researcher working on efficient LLM inference and distributed AI systems. Before applying, could you confirm whether your team can consider a candidate working remotely from Russia, subject to your employment, export-control and compliance requirements? Is asynchronous written communication possible for this role? My public work: https://github.com/denis-linux/ai-for-slow-pc . Thank you.
 
 Status: roadmap and provisional shortlist, no verified job offer or authorization. 
+
+## Evidence-based Keen alignment (17.12.2026)
+[Updated research track](KEEN-RESEARCH-ALIGNMENT.md) takes precedence over the earlier thematic outreach hypothesis. First reproduce the existing Physical Atari fork baseline; investigate real-time delays, continual learning and transfer, rather than pitching untested LLM orchestration as AGI. Public sources only; no affiliation or demonstrated result. [Research map](https://github.com/denis-linux/denis-linux/blob/main/RESEARCH-MAP.md).
