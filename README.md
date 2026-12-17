@@ -743,3 +743,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## LAH/1 — применение интеллекта в жизни
 [Life Application Hub](https://github.com/denis-linux/algorithm-factory/blob/main/life-application-hub/README.md): алгоритм → конкретная реальная ситуация → действия → проверка → обучение переносу. Связано с AID, GAM, Simulation. Проект.
+
+## Measurable AGI roadmap
+[Roadmap](MEASURABLE-AGI-ROADMAP.md): demonstrate new skills and transfer from external experience and online feedback; compare fixed-weight retrieval, learning and hybrid approaches; profile end-to-end execution. No demonstrated AGI.
