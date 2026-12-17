@@ -1,5 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## HSI/1 — смысловой интеллект
+**ПРОГНОЗИРУЙ СЛЕДУЮЩИЙ СМЫСЛ, НЕ ОБЯЗАТЕЛЬНО СЛОВО.** [HSI/1](SEMANTIC-INTELLIGENCE.md): короткие смысловые обозначения, иерархия, локальный словарь, адаптивное разрешение и отдельный native concept predictor. Проект, не измерено.
+
 ## Research portfolio & outreach — John Carmack / Elon Musk
 [Портфолио, подборка исследований, план экспериментов и черновики писем](RESEARCH-PORTFOLIO-AND-OUTREACH.md). Раздельные пакеты для Keen Technologies и xAI; честное разграничение спецификаций и предварительных измерений. Письма не отправлены.
 
