@@ -1,5 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## Start here — what this project does
+**Problem:** how can an agent learn useful skills, choose reliable tools and solve unfamiliar tasks with limited computing resources? **Approach:** separate strategic reasoning, specialized execution, working memory, prediction and verification. **Status:** research architecture, not a demonstrated AGI. **Next experiment:** [real-time experience-driven learning](KEEN-RESEARCH-ALIGNMENT.md), using the existing attributed Physical Atari fork as a baseline. [Research map](https://github.com/denis-linux/denis-linux/blob/main/RESEARCH-MAP.md) explains the wider project family. Detailed specifications follow; their hypotheses are not measured results.
+
 ## SIS/1 — AGI как модель реального мира
 **МОДЕЛИРУЙ СИТУАЦИЮ, УЧАСТНИКОВ И ПОСЛЕДСТВИЯ ДЕЙСТВИЙ ПЕРЕД ВЫБОРОМ ПУТИ.** [SIS/1](SITUATED-INTELLIGENCE-SIMULATION.md): контекст, роли, цели, ограничения, пошаговые прогнозы, сравнение альтернатив, проверка и рефлексия. Гипотеза, не доказательство субъективных переживаний или природы реальности.
 
