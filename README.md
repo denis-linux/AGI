@@ -1,5 +1,9 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## Главный принцип — оптимизация способа решения (17.12.2026)
+
+**ПРЕЖДЕ ЧЕМ РЕШАТЬ ЗАДАЧУ, ИИ ДОЛЖЕН ПОДУМАТЬ, КАК ВЫПОЛНИТЬ ЕЁ ПРОЩЕ, БЫСТРЕЕ, ТОЧНЕЕ И НАДЁЖНЕЕ ДЛЯ СЕБЯ.** Использовать готовые инструменты, память, программы и разрешённых специалистов вместо лишних вычислений модели. Выбирать минимально достаточный способ по качеству и полной стоимости, проверять результат. Большой индекс инструментов не означает загрузку всех в контекст. [Контракт инструментального интеллекта](METHODOLOGY-INTEGRATION.md#tool-first-task-simplification--главный-принцип-инструментального-интеллекта--17122026). Статус: проект, не измерено; AU/1 и иерархия разрешений сохраняются.
+
 > **Canonical AU/1:** [Autonomous Unit](AUTONOMOUS-UNIT.md) takes precedence: each Unit has its own local answering LLM and private host-local database; local execution first, peer answers only when needed. No mandatory shared knowledge database or distributed inference. Shared task metadata is not shared employee memory.
 
 > [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
