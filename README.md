@@ -1,5 +1,8 @@
 # AGI — Strategic intelligence through recursive delegation
 
+## HDI/1 — Гетерогенный распределённый интеллект / Heterogeneous Distributed Intelligence (17.12.2026)
+**ЛЮБОЕ УСТРОЙСТВО — ПОТЕНЦИАЛЬНЫЙ ИНСТРУМЕНТ. ДЕЛЕГИРУЙ ЗАДАЧУ ТОМУ, КТО ВЫПОЛНЯЕТ ЕЁ ЛУЧШЕ.** [HDI/1](HETEROGENEOUS-DISTRIBUTED-INTELLIGENCE.md): реестр сильных и слабых сторон телефонов, ноутбуков, серверов, GPU ПК и других устройств, планирование по возможностям и параллельное исполнение независимых операций. Расширяет MDI/RPA, сохраняет автономный мобильный режим, AU/1 и разрешения. Проект, не реализован.
+
 ## RPA/1 — Remote Personal Assistants / Удалённые персональные помощники
 [Архитектура и MVP](REMOTE-PERSONAL-ASSISTANTS.md): телефон → внешний ИИ → авторизованный шлюз → локальный мини-ИИ на ПК → разрешённые инструменты → проверенный результат. Профиль исполнителя, не новый уровень полномочий. Проект, не реализовано.
 
@@ -14,7 +17,7 @@
 
 > [DUNA/1 — Departmental Unit Network](DEPARTMENTAL-UNIT-NETWORK.md): independent professional pools, capability routing, per-department load balancing, shared host resource arbitration, durable task leases, HA and validated personal learning and optional peer knowledge exchange. Extends MDI; preserves tier permissions. Proposed, not implemented.
 
-> **Актуальный приоритет (16.12.2026):** [MDI/1 — мобильный распределённый интеллект](MOBILE-DISTRIBUTED-INTELLIGENCE.md) задаёт основную инженерную цель: автономная работа на телефоне, минимизация контекстных и сетевых затрат, общие веса и логические юниты, опциональный кластер. Более ранние указания на обязательный большой Professor, сервер или отдельную модель на сотрудника не являются требованиями. Иерархия разрешений Mini-AI → Assist → Advisor сохраняется. [Научные гипотезы и проверка новизны](SCIENTIFIC-GAP-RESEARCH.md) — вторичное направление; результаты пока не подтверждены.
+> **Мобильный профиль (16.12.2026; расширен HDI/1 17.12.2026):** [MDI/1 — мобильный распределённый интеллект](MOBILE-DISTRIBUTED-INTELLIGENCE.md) задаёт основную инженерную цель: автономная работа на телефоне, минимизация контекстных и сетевых затрат, общие веса и логические юниты, опциональный кластер. Более ранние указания на обязательный большой Professor, сервер или отдельную модель на сотрудника не являются требованиями. Иерархия разрешений Mini-AI → Assist → Advisor сохраняется. [Научные гипотезы и проверка новизны](SCIENTIFIC-GAP-RESEARCH.md) — вторичное направление; результаты пока не подтверждены.
 
 
 ![AGI visual hierarchy: Lightweight AI, Assist AGI, Advisor AGI, verification and skill reuse](assets/agi-hierarchy.svg)
