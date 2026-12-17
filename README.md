@@ -728,3 +728,6 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## RIM/1 — двигатель вопросов и развитие потенциала
 [RIM/GPE](https://github.com/denis-linux/methodology/blob/main/infinite-recursive-improvement.md), [CDMM](https://github.com/denis-linux/methodology/blob/main/cross-domain-optimization.md): вопрос → независимое свидетельство → проверка → следующий пробел; поиск готовых механизмов в других науках. Интеграция: [методологии](METHODOLOGY-INTEGRATION.md). Не давить на источники и не подменять доказательства желаемым ответом; ограничивать бюджет.
+
+## Следующий проект — Simulation
+[Simulation / SPE/1](SIMULATION-PROJECT.md): наблюдение реальных процессов → модель среды → альтернативные будущие траектории → выбор → разрешённое исполнение → проверка. Футбольный и рабочий пилоты, исследовательский вопрос, не доказанная новизна.
