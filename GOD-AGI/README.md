@@ -44,3 +44,6 @@ EN: GOD-AGI is a proposed computer for evidence-based observation, conditional f
 
 ## Генератор практических идей из научных работ
 Загрузи статью или диссертацию. Компьютер должен объяснить, что конкретно сделали авторы, что теперь можно делать, кому это полезно и что можно создать из результата. Он предлагает готовые инструменты и простые проверки, отделяя доказанное от гипотез. [Методика SPI/1](https://github.com/denis-linux/methodology/blob/main/extrasens-methodologies/science-to-practical-ideas.md). Пока не реализовано.
+
+## Отдельная реализация генератора практических идей
+[practical-idea-generator](https://github.com/denis-linux/practical-idea-generator) — самостоятельный проект: концепция, план реализации, методология, алгоритм, промпт и проверка качества. Пока спецификация, не работающая программа.
