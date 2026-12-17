@@ -36,3 +36,6 @@ EN: Develop verified reasoning, transfer, algorithm composition and tool coordin
 
 ## GAM/1 — игры как источник обучающих задач
 [Методология](https://github.com/denis-linux/methodology/blob/main/game-algorithm-transfer.md): извлекать проверяемые интеллектуальные операторы из игровых движков и траекторий, создавать curriculum с известными правилами, oracle и held-out задачами; измерять перенос вне игры. AlphaZero демонстрирует перенос общей схемы обучения и поиска между играми, не универсальный интеллект. Не обучать на выдуманных объяснениях ходов как фактах.
+
+## LAH/1 — обучение применению алгоритмов в реальной жизни
+[Хаб](https://github.com/denis-linux/algorithm-factory/blob/main/life-application-hub/README.md), [методология](https://github.com/denis-linux/methodology/blob/main/life-application-methodology.md): преобразовывать абстрактные операторы в задачи с конкретной ситуацией, ресурсами, ограничениями, выбором действия и независимой проверкой. Генерировать варианты для человека, ИИ и совместной работы; проверять перенос на неизвестные ситуации. Синтетические семена не равны проверенному датасету или выполненному дообучению.
