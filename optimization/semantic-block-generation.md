@@ -86,3 +86,6 @@ T_block = T_retrieve + T_rank + T_select + T_render + T_verify + T_fallback.
 5. Сравнить K=1/3/5/10, длину блока, словарь, пороги, размер модели, контекст, долю новых намерений. Зафиксировать критерии качества до запуска. Отдельно проверять факты, числа, отрицания, разрешения, неоднозначность, новые задачи и устаревшие блоки.
 6. Включать fast path только при измеренном выигрыше при сопоставимом качестве; иначе fallback. Не выдавать расчёт за бенчмарк. Не ухудшать автономность и безопасность ради скорости.
 Гипотеза: повторно используемые смысловые блоки увеличат полезный результат на единицу вычислений и/или времени пользователя на повторяемых задачах. Научная новизна — отдельная проверка ближайших аналогов; скорость не гарантируется. 
+
+## HSI/1 extension
+[Hierarchical Semantic Intelligence](../SEMANTIC-INTELLIGENCE.md) extends block selection to hierarchical semantic handles and a separate native concept prediction research track. Preserve SBGS fallback and actual tokenizer accounting.
