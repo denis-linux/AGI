@@ -749,3 +749,7 @@ Research architecture proposal, not a demonstrated AGI. Model assignments, perfo
 
 ## Measurable AGI roadmap
 [Roadmap](MEASURABLE-AGI-ROADMAP.md): demonstrate new skills and transfer from external experience and online feedback; compare fixed-weight retrieval, learning and hybrid approaches; profile end-to-end execution. No demonstrated AGI.
+
+
+## PLN/1 — персональная языковая модель на смартфоне
+[Архитектура и три эксперимента](PERSONAL-LANGUAGE-NEUROPROCESSOR.md): персонализация из опыта, исправление ошибочных представлений и обучение неизвестному языку с зерна. Локальная память, независимая проверка, минимальные ресурсы. Проект, не измерено.
